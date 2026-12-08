@@ -104,11 +104,10 @@ choice is written down.
 |---|---|
 | Discovery before building: what we know, what we assume, what is still open | Facts (`F`), inferences (`INF`) and open questions (`QA`) in the case brief |
 | Write the business rules before the screens | Business rules (`RN`) with IDs that the code and the tests use |
-| Entities, and server actions that the screens call | A data store in memory, and tRPC procedures (`task.create`, `task.update`, …) |
-| Check the form data on the screen and again on the server | One Zod schema for the form and the API |
+| Validate the data on the screen and again on the server | The same rules, written once in a Zod schema, run in the form and in the API |
 | Read the platform's request logs: each call, how long it took, and its error | A tRPC middleware that logs every call as JSON, and the **API logs** page. It never logs what the user typed |
 | A theme and reusable UI blocks | Design tokens and shadcn/ui components with the new style |
-| A pipeline to publish between environments | GitHub Actions (CI) and a Docker image |
+| The platform has an automated way to move the app to production | I wanted something like that here: on every push, GitHub Actions runs lint, type check, all the tests and the build, and builds the Docker image. There is no automatic deploy yet, because the app has no production server (see ADR-008) |
 | Acceptance tests with business users | A UAT plan in plain language and a report of the run |
 
 **What was new for me** (where I spent most of my learning time): how Next.js decides between
