@@ -61,3 +61,33 @@ test("an invalid id in the edit address also shows 'Task not found'", async ({ p
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Task not found" })).toBeVisible();
 });
+
+// AT-29, AT-31
+test("delete a task: it leaves the list and its edit page shows 'Task not found'", async ({
+  page,
+  request,
+}) => {
+  const title = uniqueTitle("E2E delete");
+  const task = await createTaskViaApi(request, { title });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: `Delete task ${title}` }).click();
+  const dialog = page.getByRole("alertdialog", { name: "Delete this task?" });
+  await expect(dialog).toContainText(title);
+
+  // Cancel keeps the task (AT-28 in the browser).
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("heading", { name: title })).toBeVisible();
+
+  await page.getByRole("button", { name: `Delete task ${title}` }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByText("Task deleted")).toBeVisible();
+  await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
+
+  const response = await page.goto(`/tasks/${task.id}/edit`);
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Task not found" })).toBeVisible();
+});

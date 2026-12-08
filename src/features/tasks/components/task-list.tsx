@@ -4,7 +4,9 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTRPC } from "@/trpc/react";
+import { useDeleteTask } from "../hooks/use-delete-task";
 import { getNextTaskPageCursor, TASK_LIST_INPUT } from "../task-list-query";
+import { DeleteTaskDialog } from "./delete-task-dialog";
 import { EmptyState } from "./empty-state";
 import { TaskCard } from "./task-card";
 
@@ -14,6 +16,7 @@ import { TaskCard } from "./task-card";
  */
 export function TaskList() {
   const trpc = useTRPC();
+  const { deleteTask } = useDeleteTask();
   const query = useInfiniteQuery(
     trpc.task.list.infiniteQueryOptions(TASK_LIST_INPUT, {
       getNextPageParam: getNextTaskPageCursor,
@@ -49,7 +52,10 @@ export function TaskList() {
         <ul aria-label="Tasks" className="grid gap-3">
           {tasks.map((task) => (
             <li key={task.id}>
-              <TaskCard task={task} />
+              <TaskCard
+                task={task}
+                actions={<DeleteTaskDialog task={task} onConfirm={() => deleteTask(task)} />}
+              />
             </li>
           ))}
         </ul>

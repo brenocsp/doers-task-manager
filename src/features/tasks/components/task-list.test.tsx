@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { createTestRepository, renderWithTrpc } from "@/test/render-with-trpc";
 import { TaskList } from "./task-list";
@@ -26,6 +26,58 @@ describe("TaskList", () => {
       .map((heading) => heading.textContent);
     expect(titles).toEqual(["Newest", "Middle", "Oldest"]);
     expect(screen.getByText("3 tasks")).toBeInTheDocument();
+  });
+
+  // AT-29
+  it("when the user confirms a delete, the card leaves the list and 'Task deleted' appears", async () => {
+    const { repository } = createTestRepository();
+    const task = repository.create({ title: "Book a room", description: null });
+    repository.create({ title: "Keep me", description: null });
+    const { user } = renderWithTrpc(<TaskList />, { repository });
+
+    await user.click(await screen.findByRole("button", { name: "Delete task Book a room" }));
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
+
+    // AT-37: the toast is announced through the notifications live region.
+    const notifications = await screen.findByRole("region", { name: /Notifications/ });
+    expect(await within(notifications).findByText("Task deleted")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole("heading", { name: "Book a room" })).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole("heading", { name: "Keep me" })).toBeInTheDocument();
+    expect(repository.inspectForTests(task.id)?.deletedAt).not.toBeNull();
+  });
+
+  // AT-30
+  it("when the delete call fails, the card stays and an error toast with 'Try again' appears", async () => {
+    const { repository } = createTestRepository();
+    repository.create({ title: "Hard to delete", description: null });
+    repository.softDelete = () => {
+      throw new Error("internal detail");
+    };
+    const { user } = renderWithTrpc(<TaskList />, { repository });
+
+    await user.click(await screen.findByRole("button", { name: "Delete task Hard to delete" }));
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
+
+    expect(await screen.findByText("Could not delete the task.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Hard to delete" })).toBeInTheDocument();
+  });
+
+  it("when the task was already deleted elsewhere, it shows 'Task not found.' and removes it", async () => {
+    const { repository } = createTestRepository();
+    const task = repository.create({ title: "Two tabs test", description: null });
+    const { user } = renderWithTrpc(<TaskList />, { repository });
+
+    await user.click(await screen.findByRole("button", { name: "Delete task Two tabs test" }));
+    repository.softDelete(task.id); // deleted in "another tab"
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
+
+    expect(await screen.findByText("Task not found.")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole("heading", { name: "Two tabs test" })).not.toBeInTheDocument(),
+    );
   });
 
   it("uses the singular for one task", async () => {
