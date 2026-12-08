@@ -158,6 +158,7 @@ written as **"not covered"** with the reason.
 | AT-51 | BR | When a task "Call Maria about the contract" is created, that text appears nowhere in the console output or the buffer; `inputMeta.titleLength` is 29 | Integration | `logging-middleware.test.ts` :: never logs task text |
 | AT-52 | BR | When 501 entries are added, the buffer keeps the last 500, newest first | Unit | `log-buffer.test.ts` :: keeps the last 500 |
 | AT-53 | HP | `logs.list` returns entries and a correct summary (total, error rate, average duration, per procedure) | Integration | `logs-router.test.ts` :: summarizes entries |
+| AT-63 | BR | When the logs are read twice and one task is created, the logs show only `task.create`; `logs.list` is in neither the buffer nor the console | Integration | `logs-router.test.ts` :: reading the logs is not logged |
 | AT-54 | FL | When writing the log fails, the procedure result is still returned | Integration | `logging-middleware.test.ts` :: logging failure does not break the call |
 | AT-55 | HP | When the user creates and deletes a task and opens `/logs`, the table shows `task.create` and `task.delete` with `ok` | E2E | `logs.spec.ts` :: logs page shows recent calls |
 | AT-56 | EC | When the buffer is empty, the page shows "No API calls yet" | Component | `logs-table.test.tsx` :: empty logs |

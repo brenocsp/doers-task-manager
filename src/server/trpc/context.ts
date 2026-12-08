@@ -15,6 +15,8 @@ export type TrpcContext = {
   /** Shared by every call in one HTTP batch; shown to the user in error messages (RNF-11). */
   requestId: string;
   source: CallSource;
+  /** The current time. Tests pass the same fake clock as the repository (tech-rules §6). */
+  now: () => Date;
 };
 
 const SAFE_REQUEST_ID = /^[A-Za-z0-9-]{1,64}$/;
@@ -25,13 +27,14 @@ export function resolveRequestId(fromHeader?: string | null): string {
   return crypto.randomUUID().slice(0, 8);
 }
 
-/** Tests pass their own repository, logger and buffer; the app uses the per-process ones. */
+/** Tests pass their own repository, logger, buffer and clock; the app uses the per-process ones. */
 export function createContext(options: {
   source: CallSource;
   requestId?: string | null;
   repository?: TaskRepository;
   logger?: Logger;
   logBuffer?: LogBuffer;
+  now?: () => Date;
 }): TrpcContext {
   return {
     repository: options.repository ?? getTaskRepository(),
@@ -39,5 +42,6 @@ export function createContext(options: {
     logBuffer: options.logBuffer ?? getLogBuffer(),
     requestId: resolveRequestId(options.requestId),
     source: options.source,
+    now: options.now ?? (() => new Date()),
   };
 }

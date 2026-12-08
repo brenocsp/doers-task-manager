@@ -49,7 +49,7 @@ export const taskRouter = router({
   /** RF-TSK-08: 50 fictitious tasks, all or none (RN-11, RN-14). */
   generateSamples: publicProcedure.mutation(({ ctx }) =>
     runDomain(() => {
-      const seeds = generateSampleSeeds({ now: new Date(), random: Math.random });
+      const seeds = generateSampleSeeds({ now: ctx.now(), random: Math.random });
       const created = ctx.repository.createMany(seeds);
       return { created: created.length, totalActive: ctx.repository.countActive() };
     }),

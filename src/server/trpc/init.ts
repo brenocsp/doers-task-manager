@@ -69,5 +69,11 @@ const logging = t.middleware(async ({ ctx, path, type, next, getRawInput }) => {
   return result;
 });
 
-/** Base for every procedure: all calls are logged. */
+/** Base for every task procedure: all calls are logged. */
 export const publicProcedure = t.procedure.use(logging);
+
+/**
+ * Only for `logs.list`: reading the logs is not an API usage worth recording, and logging it
+ * would fill the `/logs` page with its own refreshes (RN-12).
+ */
+export const unloggedProcedure = t.procedure;

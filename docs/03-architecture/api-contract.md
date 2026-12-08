@@ -113,7 +113,8 @@ Creates 50 fictitious tasks (RN-11).
 
 ### `logs.list` — query · RF-TSK-09
 
-Returns the log entries in memory, newest first, and a summary (RN-12, RN-13).
+Returns the log entries in memory, newest first, and a summary (RN-12, RN-13). This call is not
+logged itself.
 
 | | |
 |---|---|

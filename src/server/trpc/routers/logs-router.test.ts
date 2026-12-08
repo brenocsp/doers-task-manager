@@ -44,6 +44,32 @@ describe("logs.list (RF-TSK-09)", () => {
     });
   });
 
+  // AT-63
+  it("reading the logs is not logged, so the page only shows task calls", async () => {
+    const buffer = new LogBuffer();
+    const output: string[] = [];
+    const caller = createCaller(
+      createContext({
+        source: "http",
+        requestId: "req",
+        repository: new InMemoryTaskRepository({
+          now: createFakeClock().now,
+          generateId: createSequentialIds(),
+        }),
+        logger: createLogger({ write: (line: string) => void output.push(line) }, "info"),
+        logBuffer: buffer,
+      }),
+    );
+
+    await caller.logs.list();
+    await caller.task.create({ title: "One" });
+    const { entries, summary } = await caller.logs.list();
+
+    expect(entries.map((entry) => entry.procedure)).toEqual(["task.create"]);
+    expect(summary.totalCalls).toBe(1);
+    expect(output.join("")).not.toContain("logs.list");
+  });
+
   it("with no calls yet, the summary is all zeros", async () => {
     const caller = createCaller(
       createContext({

@@ -22,7 +22,9 @@ function setup(maxTasks?: number) {
     generateId: createSequentialIds(),
     maxTasks,
   });
-  caller = createCaller(createContext({ source: "ssr", requestId: "test", repository }));
+  caller = createCaller(
+    createContext({ source: "ssr", requestId: "test", repository, now: clock.now }),
+  );
 }
 
 async function expectTrpcError(
@@ -229,7 +231,7 @@ describe("task.delete (RF-TSK-04)", () => {
 describe("task.generateSamples (RF-TSK-08)", () => {
   // AT-42
   it("creates 50 tasks with valid titles and dates in the last 14 days", async () => {
-    const before = Date.now();
+    const before = clock.now().getTime();
     await expect(caller.task.generateSamples()).resolves.toEqual({ created: 50, totalActive: 50 });
 
     const page = await caller.task.list({ limit: 50 });

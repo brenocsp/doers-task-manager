@@ -105,7 +105,7 @@ fictitious tasks with dates spread over the past days → the client invalidates
 ### 3.6 API logs (RF-TSK-09)
 
 `/logs` (Server Component, force-dynamic) prefetches `logs.list` and renders the summary and the
-table. The call to `logs.list` is itself logged.
+table. The call to `logs.list` is not logged itself (RN-12), so the page only shows task calls.
 
 ## 4. Non-functional requirements → how they are met
 

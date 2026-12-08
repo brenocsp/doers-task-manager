@@ -76,7 +76,7 @@ npm start
 
 ## Tests
 
-**123 unit, integration and component tests** (99% of lines covered in server and shared code)
+**124 unit, integration and component tests** (99% of lines covered in server and shared code)
 and **21 end-to-end tests** pass.
 
 | Layer | Tool | What it covers |

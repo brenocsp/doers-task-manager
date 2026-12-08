@@ -13,7 +13,9 @@ flowchart LR
 ```
 
 Only the **logging middleware** creates log entries. Procedures never write API logs themselves,
-so no call is forgotten and every entry has the same shape.
+so no call is forgotten and every entry has the same shape. Every task procedure uses it
+(`publicProcedure`); `logs.list` does not (`unloggedProcedure`), because reading the logs is not
+API usage and would fill the page with its own refreshes (RN-12).
 
 ## 2. The middleware, step by step
 
