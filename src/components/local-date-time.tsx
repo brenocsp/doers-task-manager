@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { formatDateTime } from "@/lib/format-date";
+import { formatDateTime, formatTime } from "@/lib/format-date";
 
 const subscribe = () => () => undefined;
 
@@ -13,18 +13,25 @@ const subscribe = () => () => undefined;
 export function LocalDateTime({
   date,
   withSeconds = false,
+  timeOnly = false,
 }: {
   date: Date;
   withSeconds?: boolean;
+  /** Only "14:30:05"; the full date stays in the tooltip. */
+  timeOnly?: boolean;
 }) {
   const hydrated = useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
+  const timeZone = hydrated ? undefined : "UTC";
   return (
-    <time dateTime={date.toISOString()}>
-      {formatDateTime(date, hydrated ? undefined : "UTC", withSeconds)}
+    <time
+      dateTime={date.toISOString()}
+      title={timeOnly ? formatDateTime(date, timeZone, true) : undefined}
+    >
+      {timeOnly ? formatTime(date, timeZone) : formatDateTime(date, timeZone, withSeconds)}
       {hydrated ? null : " UTC"}
     </time>
   );

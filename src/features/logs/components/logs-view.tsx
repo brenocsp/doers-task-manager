@@ -57,7 +57,7 @@ export function LogsView() {
           <p className="text-muted-foreground">Use the app and come back here.</p>
         </section>
       ) : (
-        <div className="grid gap-6">
+        <div className="grid min-w-0 gap-6">
           <SummaryCards summary={query.data.summary} />
           <ProcedureTable summary={query.data.summary} />
           <EntriesList entries={query.data.entries} />
@@ -157,63 +157,65 @@ function shortId(id: string | null) {
 /** A table on wide screens; one small card per call on phones (design system §6). */
 function EntriesList({ entries }: { entries: LogEntry[] }) {
   return (
-    <section aria-labelledby="recent-calls" className="rounded-md border bg-surface">
+    <section aria-labelledby="recent-calls" className="min-w-0 rounded-md border bg-surface">
       <h2 id="recent-calls" className="text-eyebrow border-b px-4 py-3">
         Recent calls ({entries.length})
       </h2>
 
-      <table className="hidden w-full text-sm md:table">
-        <caption className="sr-only">Recent API calls, newest first</caption>
-        <thead className="text-left text-muted-foreground">
-          <tr>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Time
-            </th>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Procedure
-            </th>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Type
-            </th>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Source
-            </th>
-            <th scope="col" className="px-4 py-2 text-right font-medium">
-              Duration
-            </th>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Result
-            </th>
-            <th scope="col" className="px-4 py-2 font-medium">
-              Task
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={entry.id} className="border-t" data-testid="log-row">
-              <td className="px-4 py-2 whitespace-nowrap text-muted-foreground">
-                <LocalDateTime date={entry.timestamp} withSeconds />
-              </td>
-              <td className="px-4 py-2 font-mono text-[13px]">{entry.procedure}</td>
-              <td className="px-4 py-2">{entry.type}</td>
-              <td className="px-4 py-2">{entry.source}</td>
-              <td className="px-4 py-2 text-right whitespace-nowrap">
-                {formatMs(entry.durationMs)}
-              </td>
-              <td className="px-4 py-2">
-                <StatusBadge status={entry.status} />
-              </td>
-              <td
-                className="px-4 py-2 font-mono text-[13px] text-muted-foreground"
-                title={entry.taskId ?? undefined}
-              >
-                {shortId(entry.taskId)}
-              </td>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Recent API calls, newest first</caption>
+          <thead className="text-left text-muted-foreground">
+            <tr>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Time
+              </th>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Procedure
+              </th>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Type
+              </th>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Source
+              </th>
+              <th scope="col" className="px-4 py-2 text-right font-medium">
+                Duration
+              </th>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Result
+              </th>
+              <th scope="col" className="px-4 py-2 font-medium">
+                Task
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr key={entry.id} className="border-t" data-testid="log-row">
+                <td className="px-4 py-2 whitespace-nowrap text-muted-foreground">
+                  <LocalDateTime date={entry.timestamp} timeOnly />
+                </td>
+                <td className="px-4 py-2 font-mono text-[13px]">{entry.procedure}</td>
+                <td className="px-4 py-2">{entry.type}</td>
+                <td className="px-4 py-2">{entry.source}</td>
+                <td className="px-4 py-2 text-right whitespace-nowrap">
+                  {formatMs(entry.durationMs)}
+                </td>
+                <td className="px-4 py-2">
+                  <StatusBadge status={entry.status} />
+                </td>
+                <td
+                  className="px-4 py-2 font-mono text-[13px] text-muted-foreground"
+                  title={entry.taskId ?? undefined}
+                >
+                  {shortId(entry.taskId)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <ul className="grid md:hidden" aria-label="Recent API calls">
         {entries.map((entry) => (
@@ -223,7 +225,7 @@ function EntriesList({ entries }: { entries: LogEntry[] }) {
               <StatusBadge status={entry.status} />
             </div>
             <p className="text-caption text-muted-foreground">
-              <LocalDateTime date={entry.timestamp} withSeconds /> · {entry.type} · {entry.source} ·{" "}
+              <LocalDateTime date={entry.timestamp} timeOnly /> · {entry.type} · {entry.source} ·{" "}
               {formatMs(entry.durationMs)} · task {shortId(entry.taskId)}
             </p>
           </li>

@@ -15,3 +15,14 @@ export function formatDateTime(date: Date, timeZone?: string, withSeconds = fals
     timeZone,
   }).format(date);
 }
+
+/** Formats only the time with seconds, for example "14:30:05" (API logs table). */
+export function formatTime(date: Date, timeZone?: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    timeZone,
+  }).format(date);
+}
