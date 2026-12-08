@@ -54,7 +54,7 @@ src/
   features/
     tasks/components/           TaskList, TaskCard, TaskForm, DeleteTaskDialog, EmptyState,
                                 GenerateSamplesButton
-    tasks/hooks/                useTaskFormSubmit, useDeleteTask, useOnVisible
+    tasks/hooks/                useTaskFormSubmit, useDeleteTask, useIsVisible
     logs/components/            LogsView (summary, per-procedure table, recent calls)
   components/                   AppHeader, PageHeader, MessagePanel, LocalDateTime
   components/ui/                shadcn/ui components, restyled with the design tokens

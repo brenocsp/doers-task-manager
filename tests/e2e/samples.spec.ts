@@ -24,7 +24,26 @@ test("generate samples: 50 tasks are added and the first 10 are shown", async ({
 
   await expect(page.getByText("50 sample tasks added")).toBeVisible();
   await expect(page.getByText("50 tasks", { exact: true })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Tasks" }).getByRole("article")).toHaveCount(10);
+  const cards = page.getByRole("list", { name: "Tasks" }).getByRole("article");
+  await expect(cards).toHaveCount(10);
+
+  // AT-64: without reloading, the infinite scroll works on the list that was empty a moment ago.
+  await cards.last().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 2000);
+  await expect(cards).toHaveCount(20);
+});
+
+// AT-64 (browser): on a screen taller than the first page, the list fills the screen by itself.
+test("on a tall screen, the list loads pages until the screen is full", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  await page.goto("/");
+  // With 50 tasks, the list must grow past the bottom of the screen (plus the 200 px the
+  // infinite scroll looks ahead) instead of stopping while its end is still visible.
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 200),
+    )
+    .toBe(true);
 });
 
 // AT-41

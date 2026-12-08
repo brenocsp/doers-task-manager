@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { StorageLimitError } from "@/server/tasks/task-errors";
 import { triggerIntersection } from "@/test/intersection-observer";
@@ -95,10 +95,13 @@ describe("TaskList", () => {
     expect(within(list).getAllByRole("article")).toHaveLength(10);
     expect(screen.queryByText("No more tasks")).not.toBeInTheDocument();
 
-    triggerIntersection();
-    await waitFor(() => expect(within(list).getAllByRole("article")).toHaveLength(20));
+    // While the end of the list is out of view, nothing more is loaded.
+    act(() => triggerIntersection(false));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(within(list).getAllByRole("article")).toHaveLength(10);
 
-    triggerIntersection();
+    // When it comes into view, the next pages load until there are no more.
+    act(() => triggerIntersection(true));
     await waitFor(() => expect(within(list).getAllByRole("article")).toHaveLength(25));
     expect(await screen.findByText("No more tasks")).toBeInTheDocument();
 
@@ -135,6 +138,21 @@ describe("TaskList — sample tasks (RF-TSK-08)", () => {
     expect(within(list).getAllByRole("article")).toHaveLength(10);
     expect(screen.getByText("50 tasks")).toBeInTheDocument();
     expect(repository.countActive()).toBe(50);
+  });
+
+  // AT-64
+  it("on a tall screen, where the end of the list stays visible, it keeps loading until all tasks are shown", async () => {
+    const { user } = renderWithTrpc(<TaskList />);
+    await user.click(await screen.findByRole("button", { name: "Generate 50 sample tasks" }));
+    // The end of the list is on screen in the empty state and stays there: the observer does
+    // not report a change again, so the list must not wait for one.
+    act(() => triggerIntersection(true));
+
+    const list = await screen.findByRole("list", { name: "Tasks" });
+    await waitFor(() => expect(within(list).getAllByRole("article")).toHaveLength(50), {
+      timeout: 5000,
+    });
+    expect(await screen.findByText("No more tasks")).toBeInTheDocument();
   });
 
   it("on a list with tasks, the button adds 50 more", async () => {

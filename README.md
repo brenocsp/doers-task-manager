@@ -76,8 +76,8 @@ npm start
 
 ## Tests
 
-**122 unit, integration and component tests** (99% of lines covered in server and shared code)
-and **21 end-to-end tests** pass.
+**123 unit, integration and component tests** (99% of lines covered in server and shared code)
+and **22 end-to-end tests** pass.
 
 | Layer | Tool | What it covers |
 |---|---|---|
@@ -88,7 +88,8 @@ and **21 end-to-end tests** pass.
 
 Every test scenario was planned before the code: see the
 [automated test strategy](docs/04-testing/test-strategy.md). A person can also follow the
-[user acceptance test plan](docs/04-testing/uat-test-plan.md) (26 cases in plain language).
+[user acceptance test plan](docs/04-testing/uat-test-plan.md) (26 cases in plain language),
+with the [results of its first run](docs/04-testing/uat-run-2026-12-08.md) (26 of 26 passed).
 
 The [CI workflow](.github/workflows/ci.yml) runs lint, type check, formatting, tests with the
 coverage gate, the build, the end-to-end tests and a dependency audit on every push, and checks

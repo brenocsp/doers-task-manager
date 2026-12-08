@@ -16,7 +16,7 @@ is needed: each test case says what to click, what to type and what should happe
 
 ## How to run
 
-1. Start the app as the README says (or open the demo URL).
+1. Start the app as the README says.
 2. Run the test cases in order. Some cases use data created by an earlier case; this is written
    in **Preconditions**.
 3. For each case, mark **Passed** or **Failed**. When a case fails, write what happened in
@@ -189,6 +189,9 @@ Categories: **[MAIN]** normal use · **[VALIDATION]** wrong input · **[RULE]** 
   1. In tab 1, delete `Two tabs test`.
   2. In tab 2 (not reloaded), delete `Two tabs test` again.
 - **Expected result:** tab 2 shows "Task not found" and the task leaves the list in tab 2 too.
+  Note: when tab 2 comes to the front it refreshes the list by itself, so the task may already
+  be gone before you click; that is also correct. To see the message, open the delete dialog in
+  tab 2 first, then delete the task in tab 1, then confirm in tab 2.
 - **Result:** ☐ Passed ☐ Failed · **Notes:**
 
 ## Feature 5 — Try the app with sample tasks
@@ -370,6 +373,6 @@ All data is fictitious.
 | 5 — Sample tasks | TC-015 to TC-019 | | | |
 | 6 — API logs | TC-020 to TC-022 | | | |
 | 7 — Quality | TC-023 to TC-026 | | | |
-| **Total** | **27** | | | |
+| **Total** | **26** | | | |
 
 **Decision:** ☐ Accepted ☐ Accepted with notes ☐ Not accepted · **Signed:** ______ **Date:** ______

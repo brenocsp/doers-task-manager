@@ -1,11 +1,12 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTRPC } from "@/trpc/react";
 import { useDeleteTask } from "../hooks/use-delete-task";
-import { useOnVisible } from "../hooks/use-on-visible";
+import { useIsVisible } from "../hooks/use-is-visible";
 import { getNextTaskPageCursor, TASK_LIST_INPUT } from "../task-list-query";
 import { DeleteTaskDialog } from "./delete-task-dialog";
 import { EmptyState } from "./empty-state";
@@ -29,10 +30,26 @@ export function TaskList() {
   const tasks = query.data?.pages.flatMap((page) => page.items) ?? [];
   const totalActive = query.data?.pages[0]?.totalActive ?? 0;
 
-  const { hasNextPage, isFetchingNextPage, fetchNextPage } = query;
-  const sentinelRef = useOnVisible<HTMLDivElement>(() => {
-    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
-  });
+  const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = query;
+  const sentinel = useIsVisible<HTMLDivElement>();
+  const { isVisible: sentinelVisible, isNearScreen } = sentinel;
+  const pageCount = query.data?.pages.length ?? 0;
+  // Load the next page while the end of the list is on screen. `pageCount` makes this run again
+  // after every page (a fast answer can leave every other value unchanged), so a tall screen
+  // keeps loading until the screen is full. `isNearScreen()` checks the real position, because
+  // the visible state can be one frame old. After a failure it waits for "Try again".
+  useEffect(() => {
+    if (!sentinelVisible || !hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
+    if (isNearScreen()) void fetchNextPage();
+  }, [
+    sentinelVisible,
+    pageCount,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+    isNearScreen,
+  ]);
 
   return (
     <>
@@ -94,7 +111,7 @@ export function TaskList() {
         </>
       )}
       {/* Sentinel for the infinite scroll: always rendered, so the observer is set up once. */}
-      <div ref={sentinelRef} aria-hidden="true" className="h-px" />
+      <div ref={sentinel.ref} aria-hidden="true" className="h-px" />
     </>
   );
 }
