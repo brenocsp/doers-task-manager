@@ -7,7 +7,7 @@ How Doers records every API call (QA-15). Requirements: RN-12, RN-13, RF-TSK-09,
 ```mermaid
 flowchart LR
   call[tRPC call<br/>http or ssr] --> mw[Logging middleware]
-  mw -->|1. JSON line| out[stdout via pino<br/>terminal, docker logs, Vercel Runtime Logs]
+  mw -->|1. JSON line| out[stdout via pino<br/>terminal, docker logs]
   mw -->|2. entry| buf[LogBuffer<br/>last 500 in memory]
   buf -->|3. logs.list| page[/logs page]
 ```
@@ -74,5 +74,4 @@ asserts that this text is not in the console output nor in the LogBuffer (RF-TSK
 | Limit | Why it is fine |
 |---|---|
 | Only the last 500 entries are in memory (RN-13) | Enough to see recent usage; stdout keeps the full history wherever the host stores it. |
-| On Vercel, `/logs` shows only the instance that answered (ADR-006) | The full stream is in the Vercel Runtime Logs panel. Documented in the README. |
 | No external monitoring service | It would need an account and a secret key, which does not fit a public repository. |

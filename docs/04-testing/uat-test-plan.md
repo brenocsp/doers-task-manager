@@ -9,7 +9,7 @@ is needed: each test case says what to click, what to type and what should happe
 |---|---|
 | System | Doers (task manager) |
 | Version under test | _fill in: commit or tag_ |
-| Environment | _fill in: local (`npm run dev` / `npm start`), Docker or Vercel URL_ |
+| Environment | _fill in: local (`npm run dev` / `npm start`) or Docker_ |
 | Tester | _fill in_ |
 | Date | _fill in_ |
 | Sources | [requirements.md](../02-requirements/requirements.md), [design-system.md](../design/design-system.md) |
@@ -311,14 +311,9 @@ Categories: **[MAIN]** normal use · **[VALIDATION]** wrong input · **[RULE]** 
 - **Expected result:** the app opens and TC-001 works.
 - **Result:** ☐ Passed ☐ Failed · **Notes:**
 
-### TC-027 Public demo [QUALITY]
+### ~~TC-027 Public demo~~
 
-- **Goal:** the demo works and explains its limits (RNF-10, ADR-006).
-- **Preconditions:** the Vercel URL from the README.
-- **Steps:** open the URL; run TC-001 and TC-012.
-- **Expected result:** a banner says the data is kept in memory and may reset; creating and
-  deleting work.
-- **Result:** ☐ Passed ☐ Failed · **Notes:**
+Removed on 2026-12-08 with RNF-10: there is no public serverless deploy (ADR-008).
 
 ---
 
@@ -374,7 +369,7 @@ All data is fictitious.
 | 4 — Delete | TC-011 to TC-014 | | | |
 | 5 — Sample tasks | TC-015 to TC-019 | | | |
 | 6 — API logs | TC-020 to TC-022 | | | |
-| 7 — Quality | TC-023 to TC-027 | | | |
+| 7 — Quality | TC-023 to TC-026 | | | |
 | **Total** | **27** | | | |
 
 **Decision:** ☐ Accepted ☐ Accepted with notes ☐ Not accepted · **Signed:** ______ **Date:** ______

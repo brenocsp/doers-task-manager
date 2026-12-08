@@ -12,10 +12,10 @@ flowchart LR
   user([Person using a browser])
   dev([Developer / reviewer])
   doers[Doers web app<br/>Next.js 15 + tRPC]
-  vercel[(Vercel / Docker host<br/>runtime logs)]
-  user -->|HTTPS: pages and tRPC calls| doers
-  doers -->|JSON logs on stdout| vercel
-  dev -->|reads console logs| vercel
+  host[(Local machine / Docker host<br/>console logs)]
+  user -->|HTTP: pages and tRPC calls| doers
+  doers -->|JSON logs on stdout| host
+  dev -->|reads console logs| host
 ```
 
 ## 2. Containers (C4 level 2)
@@ -120,8 +120,8 @@ table. The call to `logs.list` is not logged itself (RN-12), so the page only sh
 | RNF-07 Security | Zod on every input, error formatter without stack, no secrets, storage limit | No login and no rate limit (out of scope) |
 | RNF-08 CI | GitHub Actions workflow | — |
 | RNF-09 Docker | Multi-stage image, `docker compose up` | — |
-| RNF-10 Public demo | Vercel + banner + README note | Data can reset (ADR-006) |
-| RNF-11 Observability | Logging middleware → pino + LogBuffer; request id in error messages | `/logs` shows one instance only on Vercel |
+| RNF-10 Public demo | Dropped (ADR-008) | — |
+| RNF-11 Observability | Logging middleware → pino + LogBuffer; request id in error messages | `/logs` shows the calls since the server started |
 
 ## 5. Trust boundaries
 
@@ -134,6 +134,6 @@ validates them with Zod before they reach the repository. Nothing from the serve
 | Risk | Impact | Mitigation |
 |---|---|---|
 | A page is cached as static by mistake | New tasks do not appear in production | `force-dynamic` + an end-to-end test on the production build that creates a task and reloads (RF-TSK-02, scenario 3) |
-| Memory fills up on the public demo | Server crashes | Storage limit RN-14 (ADR-006) |
-| Data resets on Vercel | Reviewer is confused | Banner + README (ADR-006) |
-| Time: deadline is today | Features cut | Backlog ordered by priority: Must first, then Should (infinite scroll, samples, logs), then extras (Docker, Vercel) |
+| Memory fills up | Server crashes | Storage limit RN-14 (ADR-006) |
+| In-memory data on a serverless host is not shared between pages and API calls | Reviewer sees missing tasks | No serverless deploy; run locally or with Docker (ADR-008) |
+| Time: deadline is today | Features cut | Backlog ordered by priority: Must first, then Should (infinite scroll, samples, logs), then extras (Docker) |

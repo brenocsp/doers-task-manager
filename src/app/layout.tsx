@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Spectral } from "next/font/google";
 import { AppFooter, AppHeader } from "@/components/app-header";
-import { DemoBanner } from "@/components/demo-banner";
 import { Toaster } from "@/components/ui/sonner";
 import { TRPCReactProvider } from "@/trpc/react";
 import "./globals.css";
@@ -33,8 +32,6 @@ export default function RootLayout({
       <body className="min-h-dvh">
         <TRPCReactProvider>
           <AppHeader />
-          {/* Vercel sets VERCEL=1 in its build and runtime (ADR-006). */}
-          <DemoBanner visible={process.env.VERCEL === "1"} />
           <main className="mx-auto max-w-[720px] px-4 pt-6 pb-10 md:max-w-[784px] md:px-8 md:pt-10">
             {children}
           </main>

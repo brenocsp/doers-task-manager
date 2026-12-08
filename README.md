@@ -76,7 +76,7 @@ npm start
 
 ## Tests
 
-**124 unit, integration and component tests** (99% of lines covered in server and shared code)
+**122 unit, integration and component tests** (99% of lines covered in server and shared code)
 and **21 end-to-end tests** pass.
 
 | Layer | Tool | What it covers |
@@ -88,7 +88,7 @@ and **21 end-to-end tests** pass.
 
 Every test scenario was planned before the code: see the
 [automated test strategy](docs/04-testing/test-strategy.md). A person can also follow the
-[user acceptance test plan](docs/04-testing/uat-test-plan.md) (27 cases in plain language).
+[user acceptance test plan](docs/04-testing/uat-test-plan.md) (26 cases in plain language).
 
 The [CI workflow](.github/workflows/ci.yml) runs lint, type check, formatting, tests with the
 coverage gate, the build, the end-to-end tests and a dependency audit on every push, and checks
@@ -173,11 +173,10 @@ docs/                   requirements, design system, architecture, test plans, d
 - **Memory only** (case requirement): data resets when the server restarts. The store keeps at
   most **1,000 tasks**, deleted ones included, to protect the server memory.
 - **No login**: one person uses the app; there are no users or permissions.
-- **Public demo on Vercel** ([ADR-006](docs/03-architecture/adr/ADR-006-in-memory-on-vercel.md)):
-  each serverless instance has its own memory, so data can reset or differ between requests. The
-  app shows a banner about this when it runs on Vercel. For a stable session, run it locally or
-  with Docker. To deploy: import the repository on vercel.com with the default Next.js settings;
-  no environment variable is needed.
+- **No serverless deploy** ([ADR-008](docs/03-architecture/adr/ADR-008-no-serverless-demo.md)):
+  on hosts like Vercel, pages and API calls run in separate functions, each with its own memory,
+  so in-memory data does not stay consistent. Run the app locally or with Docker, where one
+  process keeps all data.
 
 ## Documentation
 

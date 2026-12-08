@@ -3,7 +3,7 @@ import pino, { type DestinationStream, type Logger } from "pino";
 
 /**
  * JSON logs on stdout (QA-15, observability §1): one line per API call. They show up in the
- * terminal, in `docker logs` and in the Vercel "Runtime Logs" panel. The level comes from the
+ * terminal and in `docker logs`. The level comes from the
  * optional LOG_LEVEL variable (default "info"; tests use "silent").
  */
 export function createLogger(destination?: DestinationStream, level?: string): Logger {

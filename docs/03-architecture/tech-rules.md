@@ -25,14 +25,13 @@ each major version at that moment).
 | Lint / format | ESLint (`next/core-web-vitals` + `typescript-eslint`) + Prettier | RNF-08 |
 | CI | GitHub Actions | QA-10, RNF-08 |
 | Container | Docker (multi-stage, Next.js `standalone` output) + `docker-compose.yml` | QA-10, RNF-09 |
-| Hosting (demo) | Vercel | QA-10, ADR-006 |
 
 ## 2. Folder structure
 
 ```
 src/
   app/                          Next.js routes (pages and the tRPC route handler)
-    layout.tsx                  fonts, providers, header, demo banner, toaster
+    layout.tsx                  fonts, providers, header, toaster
     page.tsx                    TEL-01 task list (force-dynamic, prefetch + hydration)
     tasks/new/page.tsx          TEL-02 new task
     tasks/[id]/edit/page.tsx    TEL-03 edit task (+ not-found.tsx)
@@ -57,7 +56,7 @@ src/
                                 GenerateSamplesButton
     tasks/hooks/                useTaskFormSubmit, useDeleteTask, useOnVisible
     logs/components/            LogsView (summary, per-procedure table, recent calls)
-  components/                   AppHeader, PageHeader, MessagePanel, LocalDateTime, DemoBanner
+  components/                   AppHeader, PageHeader, MessagePanel, LocalDateTime
   components/ui/                shadcn/ui components, restyled with the design tokens
   shared/                       code used by server and client: Zod schemas and limits, types
   lib/                          small helpers (date formatting)
@@ -125,7 +124,7 @@ Rules:
 | All sample and test data is fictitious. | F-21 |
 | Never log titles or descriptions, only their length. | RN-12 |
 | React escapes text by default; `dangerouslySetInnerHTML` is forbidden. | RNF-07 |
-| The store has a size limit (1,000 tasks, RN-14) to protect memory on the public demo. | ADR-006 |
+| The store has a size limit (1,000 tasks, RN-14) to protect the server memory. | ADR-006 |
 | Dependencies: `npm audit --audit-level=high` runs in CI. | RNF-08 |
 
 ## 8. Logging
@@ -143,4 +142,4 @@ Rules:
 | Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `format`. | RNF-01 |
 | CI on every push and pull request: install → lint → typecheck → test with coverage → build → end-to-end tests → `npm audit`. | RNF-08 |
 | Docker: multi-stage build with `NEXT_OUTPUT=standalone` (turns on Next.js `output: 'standalone'` only for the image; `next start` and the E2E tests use the normal output), runs as a non-root user, exposes port 3000. `docker compose up` starts the app. | RNF-09 |
-| Vercel: default Next.js settings; the app shows the "demo" banner when `VERCEL` is set. | ADR-006 |
+| No serverless deploy: in-memory data needs one long-running process. | ADR-008 |

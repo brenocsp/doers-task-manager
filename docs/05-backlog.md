@@ -8,7 +8,7 @@ clean, and one line is added to the [decision log](decision-log.md).
 - **Order:** first everything the case requires (Must), then the bonus and the candidate's
   requests (Should), then quality and delivery extras.
 - **Estimate:** hours of focused work with AI assistance. They are a guide, not a promise.
-- **Status (2026-12-08):** BL-01 to BL-16 and BL-18 are done; BL-17 is prepared (the deploy needs the candidate's Vercel account); BL-19 and BL-20 are the candidate's. Nothing was cut.
+- **Status (2026-12-08):** BL-01 to BL-16, BL-18 and BL-19 are done; BL-17 (Vercel demo) was dropped after a test on Vercel showed that in-memory data is not shared between pages and API calls (ADR-008); BL-20 is the candidate's.
 - **Cut line:** the deadline is 2026-12-08, 23:59. If time runs out, items are cut from the
   **bottom** of the list. Phase A alone already answers the whole case.
 
@@ -46,7 +46,7 @@ clean, and one line is added to the [decision log](decision-log.md).
 | BL-14 | **CI.** GitHub Actions workflow: install, lint, typecheck, tests with coverage gate, build, E2E, `npm audit`. | RNF-08, RNF-03 | AT-61, AT-62 | The workflow passes on GitHub | 0.5 h |
 | BL-15 | **Quality E2E.** Accessibility (axe + keyboard), 360 px layout, load test with 1,000 tasks. | RNF-04, RNF-05, RNF-06 | AT-57 to AT-60 | E2E passes on `main` and `load` | 0.75 h |
 | BL-16 | **Docker.** Multi-stage `Dockerfile` (standalone output, non-root user), `docker-compose.yml`, `.dockerignore`. | RNF-09 | UAT TC-026 | `docker compose up` serves the app on port 3000 | 0.5 h |
-| BL-17 | **Vercel demo.** Demo banner when `VERCEL` is set; deploy; URL in the README. **Needs the candidate's Vercel account.** | RNF-10, ADR-006 | UAT TC-027 | The public URL works and shows the banner | 0.5 h |
+| BL-17 | ~~**Vercel demo.**~~ **Dropped (ADR-008).** Demo banner when `VERCEL` is set; deploy; URL in the README. **Needs the candidate's Vercel account.** | RNF-10, ADR-006 | UAT TC-027 | The public URL works and shows the banner | 0.5 h |
 | BL-18 | **Final review.** Security and code review (inputs, errors, no secrets, no real data, no `any`), run the UAT, mark the docs as done, final decision-log line. | RNF-07, F-21 | All AT; UAT TC-001 to TC-027 | UAT summary filled in; no open issue | 0.75 h |
 
 **Phase C total: about 3.5 h.**

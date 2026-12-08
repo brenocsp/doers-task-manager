@@ -10,8 +10,6 @@ import { useTRPC } from "@/trpc/react";
 
 /**
  * TEL-04 API logs (RF-TSK-09). The data was prefetched on the server; "Refresh" loads it again.
- * On Vercel each server instance has its own memory, so this page shows only the instance that
- * answered; the full stream is in the host's runtime logs (ADR-006, observability §7).
  */
 export function LogsView() {
   const trpc = useTRPC();

@@ -21,5 +21,6 @@ One short file per important decision, with the options that were rejected.
 | [ADR-003](adr/ADR-003-in-memory-store.md) | In-memory store behind a repository interface | accepted |
 | [ADR-004](adr/ADR-004-soft-delete.md) | Soft delete with `deletedAt` | accepted |
 | [ADR-005](adr/ADR-005-cursor-pagination.md) | Cursor pagination, newest first | accepted |
-| [ADR-006](adr/ADR-006-in-memory-on-vercel.md) | In-memory data on the public Vercel demo (QA-14) + 1,000-task storage limit | accepted |
+| [ADR-006](adr/ADR-006-in-memory-on-vercel.md) | In-memory data on the public Vercel demo (QA-14) + 1,000-task storage limit | demo part replaced by ADR-008; limit in force |
 | [ADR-007](adr/ADR-007-form-state.md) | Form state with React Hook Form and a shared Zod schema | accepted |
+| [ADR-008](adr/ADR-008-no-serverless-demo.md) | No public serverless demo: run locally or with Docker | accepted |

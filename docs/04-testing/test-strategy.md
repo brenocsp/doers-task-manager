@@ -173,7 +173,7 @@ written as **"not covered"** with the reason.
 | AT-60 | RNF-06 | At 360 × 740 px, no page has horizontal scroll | E2E | `mobile.spec.ts` :: no horizontal scroll at 360 px |
 | AT-61 | RNF-02 | `tsc --noEmit` and ESLint pass with zero errors | CI | GitHub Actions job `quality` |
 | AT-62 | RNF-03 | Coverage of `src/server/**` and `src/shared/**` is at least 80% of lines | CI | `vitest --coverage` thresholds |
-| — | RNF-01, RNF-09, RNF-10 | Not automated: running from the README, with Docker, and opening the Vercel URL are checked by people in the UAT (TC-025 to TC-027). | — | — |
+| — | RNF-01, RNF-09 | Not automated: running from the README and with Docker are checked by people in the UAT (TC-025, TC-026). RNF-10 was dropped (ADR-008). | — | — |
 
 ## 5. CI pipeline
 

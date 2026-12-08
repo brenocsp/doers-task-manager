@@ -16,7 +16,7 @@ of code can be traced to a requirement, and every requirement to the case.
 | 4 | **Architecture** — technical rules, high-level design, data model, API contract, decision records | [03-architecture/](03-architecture/README.md) | done |
 | 5 | **Test plans** — automated test strategy and user acceptance test plan | [04-testing/](04-testing/README.md) | done |
 | 6 | **Backlog** — small tasks, in order, each with its acceptance scenarios | [05-backlog.md](05-backlog.md) | done |
-| 7 | **Implementation** — test first, then code, one task at a time | `src/`, `tests/` | done: 124 unit/integration/component tests, 21 E2E tests |
+| 7 | **Implementation** — test first, then code, one task at a time | `src/`, `tests/` | done: 122 unit/integration/component tests, 21 E2E tests |
 | 8 | **Review** — security and code review, run the UAT, final README | [decision-log.md](decision-log.md) (BL-18) | automated checks done; the UAT plan is run by the candidate |
 
 ## Rules for every step

@@ -9,7 +9,7 @@ different documents.
 | Who runs it | The computer: on every change and in CI | A person, following written steps |
 | Written as | Code (Vitest, React Testing Library, Playwright) | Steps in plain language ("click", "type") |
 | File | [test-strategy.md](test-strategy.md) | [uat-test-plan.md](uat-test-plan.md) |
-| Size | 62 scenarios (`AT-01` to `AT-62`) in 4 layers | 27 test cases (`TC-001` to `TC-027`) in 7 features |
+| Size | 63 scenarios (`AT-01` to `AT-63`) in 4 layers | 26 test cases (`TC-001` to `TC-026`) in 7 features |
 
 - **test-strategy.md** — the test layers (unit, integration, component, end-to-end), the
   conventions, and a scenario matrix for every requirement, in five categories: happy path,

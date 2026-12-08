@@ -1,6 +1,7 @@
 # ADR-006 — In-memory data on the public Vercel demo
 
-- **Status:** accepted (answers QA-14; confirmed by the candidate on 2026-12-08)
+- **Status:** partly replaced. The Vercel demo and its banner were dropped by
+  [ADR-008](ADR-008-no-serverless-demo.md); the 1,000-task storage limit (decision 3) is still in force.
 - **Date:** 2026-12-08
 - **Requirements:** F-02, QA-10, QA-14, RNF-09, RNF-10, RN-13
 

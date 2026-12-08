@@ -27,7 +27,7 @@ F-03, F-22, QA-02).
 | Button to generate 50 fictitious tasks | Restoring a deleted task |
 | API usage logs: console, memory and a `/logs` page | Log files, external monitoring services, history of each task |
 | README, documentation, UAT and automated tests | |
-| CI (GitHub Actions), Docker and a public deploy on Vercel | |
+| CI (GitHub Actions) and Docker | A public serverless deploy (ADR-008) |
 
 ## 2. Module
 
@@ -203,7 +203,7 @@ Each item has a number, so it can be checked.
 | RNF-07 | Security | The server validates **all** inputs. Error messages never show stack traces. The repository has **no secrets and no real personal data**. | Tests for invalid input; review before publishing (F-21). |
 | RNF-08 | Code quality | Lint, type check and tests run automatically on every push and pull request. | GitHub Actions pipeline (QA-10). |
 | RNF-09 | Portability | The app runs in a container with **one command** (`docker compose up`), without installing Node.js. | Run the command on a clean machine (QA-10). |
-| RNF-10 | Public demo | The app is available on a **public URL** (Vercel). The README explains that data is in memory and can reset at any time. | Open the URL and run the main UAT flow (QA-10, QA-14). |
+| RNF-10 | ~~Public demo~~ | **Dropped on 2026-12-08** ([ADR-008](../03-architecture/adr/ADR-008-no-serverless-demo.md)): on serverless hosts, in-memory data is not shared between pages and API calls. | — |
 | RNF-11 | Observability | Every API call writes **one JSON line** to the console (stdout) with the fields of RN-12. Logging adds **less than 5 ms** to a call. Error messages on screen show the request id, so a problem can be found in the logs. | Automated test of the logging middleware; read the console during the UAT. |
 
 ## 6. Screens and states
