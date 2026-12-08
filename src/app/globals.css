@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Design tokens. Source: docs/design/design-system.md.
+ * Components use only the semantic tokens (background, primary, border...), never hex values.
+ */
+
+:root {
+  /* Palette (design system §2) */
+  --navy-900: #0a1636;
+  --navy-800: #313143;
+  --orange-500: #ff6436;
+  --slate-600: #5b6472;
+  --slate-500: #7d8ea2;
+  --slate-300: #b3bdc7;
+  --slate-200: #d5dce6;
+  --slate-100: #e8eef3;
+  --white: #ffffff;
+  --red-700: #b42318;
+  --red-50: #fef3f2;
+  --green-700: #067647;
+  --green-50: #ecfdf3;
+  /* Status dots on the navy toast (lighter, so they are visible on navy) */
+  --dot-success: #32d583;
+  --dot-error: #f97066;
+
+  /* Semantic tokens, with the names shadcn/ui expects (design system §7) */
+  --background: var(--slate-100);
+  --foreground: var(--navy-900);
+  --surface: var(--white);
+  --card: var(--white);
+  --card-foreground: var(--navy-900);
+  --popover: var(--white);
+  --popover-foreground: var(--navy-900);
+  --primary: var(--navy-900);
+  --primary-foreground: var(--white);
+  --secondary: var(--slate-100);
+  --secondary-foreground: var(--navy-900);
+  --muted: var(--slate-100);
+  --muted-foreground: var(--slate-600);
+  --subtle-foreground: var(--slate-500);
+  --accent: var(--orange-500);
+  --accent-foreground: var(--navy-900);
+  --destructive: var(--red-700);
+  --destructive-foreground: var(--white);
+  --destructive-soft: var(--red-50);
+  --success: var(--green-700);
+  --success-soft: var(--green-50);
+  --border: var(--slate-200);
+  /* slate-500 gives 3.4:1 contrast, so the edge of a field is visible (WCAG 1.4.11) */
+  --input: var(--slate-500);
+  --ring: var(--navy-900);
+  --radius: 0.25rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-orange-500: var(--orange-500);
+  --color-slate-300: var(--slate-300);
+  --color-dot-success: var(--dot-success);
+  --color-dot-error: var(--dot-error);
+
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-spectral), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-serif);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --shadow-pop: 0 8px 24px rgb(10 22 54 / 0.12);
+  --ease-brand: var(--ease-out-expo);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--orange-500);
+  }
+}
+
+@layer components {
+  /* Typography tokens (design system §3) */
+  .text-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 37px;
+    letter-spacing: -0.025em;
+  }
+  @media (min-width: 1024px) {
+    .text-display {
+      font-size: 40px;
+      line-height: 44px;
+    }
+  }
+  .text-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.015em;
+  }
+  .text-eyebrow {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .text-task-title {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .text-caption {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  /* Light dot pattern, a nod to the dotted look of the inspiration site */
+  .bg-dots {
+    background-image: radial-gradient(rgb(125 142 162 / 0.35) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "doers-task-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Doers: a small task manager built with Next.js 15 and tRPC, with tasks kept in memory.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "@tanstack/react-query": "^5.108.6",
+    "@trpc/client": "^11.36.7",
+    "@trpc/server": "^11.36.7",
+    "@trpc/tanstack-react-query": "^11.36.7",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.88.0",
+    "next": "15.5.29",
+    "pino": "^10.4.0",
+    "radix-ui": "^1.8.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "shadcn": "^4.24.1",
+    "sonner": "^2.0.8",
+    "superjson": "^2.2.7",
+    "tw-animate-css": "^1.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "eslint-config-prettier": "^10.1.9",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
+  }
+}
