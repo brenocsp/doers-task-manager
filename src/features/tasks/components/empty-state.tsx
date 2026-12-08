@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-/** TEL-01 empty state (design system §6). The sample button is added in BL-11. */
+/** TEL-01 empty state (design system §6), with room for the "generate samples" button. */
 export function EmptyState({ children }: { children?: React.ReactNode }) {
   return (
     <section

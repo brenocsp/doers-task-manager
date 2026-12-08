@@ -225,3 +225,42 @@ describe("task.delete (RF-TSK-04)", () => {
     await expectTrpcError(caller.task.byId({ id: created.id }), "NOT_FOUND");
   });
 });
+
+describe("task.generateSamples (RF-TSK-08)", () => {
+  // AT-42
+  it("creates 50 tasks with valid titles and dates in the last 14 days", async () => {
+    const before = Date.now();
+    await expect(caller.task.generateSamples()).resolves.toEqual({ created: 50, totalActive: 50 });
+
+    const page = await caller.task.list({ limit: 50 });
+    expect(page.items).toHaveLength(50);
+    for (const task of page.items) {
+      expect(task.title.length).toBeGreaterThan(0);
+      expect(task.createdAt.getTime()).toBeLessThanOrEqual(before);
+      expect(task.createdAt.getTime()).toBeGreaterThan(before - 15 * 24 * 60 * 60 * 1000);
+    }
+  });
+
+  // AT-43
+  it("when it runs twice, the total grows by 50 each time", async () => {
+    await caller.task.generateSamples();
+    await expect(caller.task.generateSamples()).resolves.toEqual({
+      created: 50,
+      totalActive: 100,
+    });
+  });
+
+  it("tasks created by the user afterwards stay on top of the list (D-2)", async () => {
+    await caller.task.generateSamples();
+    const mine = await caller.task.create({ title: "Mine" });
+    expect((await caller.task.list({})).items[0]?.id).toBe(mine.id);
+  });
+
+  // AT-47
+  it("when the 50 new tasks would pass the storage limit, it returns PRECONDITION_FAILED and creates none", async () => {
+    setup(60);
+    await addTasks(11);
+    await expectTrpcError(caller.task.generateSamples(), "PRECONDITION_FAILED");
+    expect(repository.countActive()).toBe(11);
+  });
+});

@@ -9,6 +9,7 @@ import { useOnVisible } from "../hooks/use-on-visible";
 import { getNextTaskPageCursor, TASK_LIST_INPUT } from "../task-list-query";
 import { DeleteTaskDialog } from "./delete-task-dialog";
 import { EmptyState } from "./empty-state";
+import { GenerateSamplesButton } from "./generate-samples-button";
 import { TaskCard } from "./task-card";
 
 /**
@@ -39,9 +40,12 @@ export function TaskList() {
         title="Tasks"
         aside={
           query.isSuccess && totalActive > 0 ? (
-            <span className="text-caption text-muted-foreground">
-              {totalActive} {totalActive === 1 ? "task" : "tasks"}
-            </span>
+            <>
+              <span className="text-caption text-muted-foreground">
+                {totalActive} {totalActive === 1 ? "task" : "tasks"}
+              </span>
+              <GenerateSamplesButton size="sm" />
+            </>
           ) : null
         }
       />
@@ -53,7 +57,9 @@ export function TaskList() {
           {query.error.message}
         </p>
       ) : tasks.length === 0 ? (
-        <EmptyState />
+        <EmptyState>
+          <GenerateSamplesButton />
+        </EmptyState>
       ) : (
         <>
           <ul aria-label="Tasks" className="grid gap-3">

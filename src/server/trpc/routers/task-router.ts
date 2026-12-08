@@ -6,6 +6,7 @@ import {
   taskInputSchema,
   taskUpdateSchema,
 } from "@/shared/task-schema";
+import { generateSampleSeeds } from "@/server/tasks/sample-tasks";
 import { runDomain } from "../domain-errors";
 import { publicProcedure, router } from "../init";
 
@@ -44,4 +45,13 @@ export const taskRouter = router({
   delete: publicProcedure
     .input(taskIdInputSchema)
     .mutation(({ ctx, input }) => runDomain(() => ctx.repository.softDelete(input.id))),
+
+  /** RF-TSK-08: 50 fictitious tasks, all or none (RN-11, RN-14). */
+  generateSamples: publicProcedure.mutation(({ ctx }) =>
+    runDomain(() => {
+      const seeds = generateSampleSeeds({ now: new Date(), random: Math.random });
+      const created = ctx.repository.createMany(seeds);
+      return { created: created.length, totalActive: ctx.repository.countActive() };
+    }),
+  ),
 });

@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { StorageLimitError } from "@/server/tasks/task-errors";
 import { triggerIntersection } from "@/test/intersection-observer";
 import { createTestRepository, renderWithTrpc } from "@/test/render-with-trpc";
 import { TaskList } from "./task-list";
@@ -121,5 +122,41 @@ describe("TaskList", () => {
     repository.create({ title: "Only one", description: null });
     renderWithTrpc(<TaskList />, { repository });
     expect(await screen.findByText("1 task")).toBeInTheDocument();
+  });
+});
+
+describe("TaskList — sample tasks (RF-TSK-08)", () => {
+  it("in the empty state, 'Generate 50 sample tasks' fills the list and announces it", async () => {
+    const { user, repository } = renderWithTrpc(<TaskList />);
+    await user.click(await screen.findByRole("button", { name: "Generate 50 sample tasks" }));
+
+    expect(await screen.findByText("50 sample tasks added")).toBeInTheDocument();
+    const list = await screen.findByRole("list", { name: "Tasks" });
+    expect(within(list).getAllByRole("article")).toHaveLength(10);
+    expect(screen.getByText("50 tasks")).toBeInTheDocument();
+    expect(repository.countActive()).toBe(50);
+  });
+
+  it("on a list with tasks, the button adds 50 more", async () => {
+    const { repository } = createTestRepository();
+    repository.create({ title: "Existing", description: null });
+    const { user } = renderWithTrpc(<TaskList />, { repository });
+
+    await user.click(await screen.findByRole("button", { name: "Generate 50 sample tasks" }));
+    expect(await screen.findByText("51 tasks")).toBeInTheDocument();
+  });
+
+  it("when the storage is full, it shows the limit message", async () => {
+    const { repository } = createTestRepository();
+    repository.create({ title: "Existing", description: null });
+    repository.createMany = () => {
+      throw new StorageLimitError(1000);
+    };
+    const { user } = renderWithTrpc(<TaskList />, { repository });
+
+    await user.click(await screen.findByRole("button", { name: "Generate 50 sample tasks" }));
+    expect(
+      await screen.findByText("Storage limit reached: the demo keeps at most 1,000 tasks."),
+    ).toBeInTheDocument();
   });
 });
