@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Preview</title>
+<!-- Visual preview of docs/design/design-system.md. Static page, not application code. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Spectral:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* palette */
+  --navy-900: #0A1636; --navy-800: #313143; --orange-500: #FF6436;
+  --slate-600: #5B6472; --slate-500: #7D8EA2; --slate-300: #B3BDC7; --slate-200: #D5DCE6; --slate-100: #E8EEF3;
+  --white: #FFFFFF; --red-700: #B42318; --red-50: #FEF3F2; --green-700: #067647; --green-50: #ECFDF3;
+  /* semantic */
+  --background: var(--slate-100); --surface: var(--white); --foreground: var(--navy-900);
+  --muted-foreground: var(--slate-600); --subtle-foreground: var(--slate-500);
+  --border: var(--slate-200); --input-border: var(--slate-500);
+  --primary: var(--navy-900); --primary-foreground: var(--white);
+  --accent: var(--orange-500); --accent-foreground: var(--navy-900);
+  --destructive: var(--red-700); --destructive-foreground: var(--white);
+  --success: var(--green-700); --ring: var(--navy-900);
+  --radius: 4px; --ease: cubic-bezier(.16, 1, .3, 1);
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
+  --shadow-pop: 0 8px 24px rgb(10 22 54 / 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font: 400 16px/24px var(--font-sans); }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--orange-500); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* typography tokens */
+.display { font: 400 34px/37px var(--font-serif); letter-spacing: -0.025em; }
+@media (min-width: 1024px) { .display { font-size: 40px; line-height: 44px; } }
+.title { font: 400 26px/32px var(--font-serif); letter-spacing: -0.015em; }
+.eyebrow { font: 500 13px/20px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+.task-title { font: 500 17px/24px var(--font-sans); }
+.body-sm { font-size: 15px; line-height: 24px; }
+.caption { font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
+.muted { color: var(--muted-foreground); }
+
+/* layout */
+.doc { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+@media (min-width: 768px) { .doc { padding: 48px 32px 96px; } }
+.section { margin-top: 56px; }
+.section > .eyebrow { margin-bottom: 8px; }
+.section > .title { margin-bottom: 20px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+
+/* color swatches */
+.swatch { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.swatch .chip { height: 64px; border-bottom: 1px solid var(--border); }
+.swatch .meta { padding: 8px 12px; }
+.swatch code { font-size: 12px; color: var(--muted-foreground); }
+
+/* type specimen */
+.type-row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+.type-row:last-child { border-bottom: 0; }
+@media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--radius); border: 1px solid transparent; font: 500 14px/20px var(--font-sans); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); text-decoration: none; white-space: nowrap; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { background: var(--navy-800); }
+.btn-accent { background: var(--white); color: var(--navy-900); border-color: var(--white); }
+.btn-accent::before { content: ""; width: 7px; height: 7px; border-radius: 9999px; background: var(--accent); }
+.btn-outline { background: transparent; color: var(--foreground); border-color: var(--border); }
+.btn-outline:hover { background: var(--slate-100); }
+.btn-ghost { background: transparent; color: var(--foreground); padding: 0 8px; }
+.btn-ghost:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-icon { width: 40px; padding: 0; justify-content: center; background: transparent; color: var(--muted-foreground); border-color: transparent; }
+.btn-icon:hover { background: var(--slate-100); color: var(--foreground); }
+.spinner { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* fields */
+.field { display: grid; gap: 6px; margin-bottom: 20px; }
+.label { font: 500 14px/20px var(--font-sans); }
+.label .req { font-weight: 400; color: var(--muted-foreground); }
+.input, .textarea { width: 100%; background: var(--white); border: 1px solid var(--input-border); border-radius: var(--radius); font: 400 16px/24px var(--font-sans); color: var(--foreground); padding: 7px 12px; }
+.input { height: 40px; }
+.textarea { min-height: 120px; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--subtle-foreground); }
+.field-foot { display: flex; justify-content: space-between; gap: 12px; }
+.field.has-error .input { border-color: var(--destructive); }
+.error-text { color: var(--destructive); font-size: 13px; line-height: 20px; display: flex; gap: 6px; align-items: center; }
+
+/* app mock */
+.screens { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.screen { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.screen-label { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+.app-header { height: 64px; background-color: var(--navy-900); background-image: radial-gradient(rgb(125 142 162 / .35) 1px, transparent 1px); background-size: 14px 14px; color: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.app-header .title { font-size: 22px; }
+.app-main { padding: 24px 16px 32px; }
+.page-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 16px; }
+.task { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-bottom: 12px; }
+.task .actions { grid-row: 1 / span 3; grid-column: 2; display: flex; align-items: start; gap: 2px; }
+.screen { container-type: inline-size; }
+@container (max-width: 420px) {
+  .task { grid-template-columns: 1fr; }
+  .task .actions { grid-row: auto; grid-column: 1; margin: 4px 0 0 -8px; }
+}
+.task .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.skeleton { background: var(--slate-100); border-radius: var(--radius); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.empty { background-color: var(--slate-100); background-image: radial-gradient(rgb(125 142 162 / .45) 1px, transparent 1px); background-size: 14px 14px; border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 24px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.end { text-align: center; padding: 8px 0 0; }
+.alert-error { background: var(--red-50); color: var(--red-700); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin-bottom: 20px; }
+
+/* toast + dialog */
+.toast { display: inline-flex; align-items: center; gap: 12px; background: var(--navy-900); color: var(--white); padding: 12px 16px; border-radius: var(--radius); box-shadow: var(--shadow-pop); font-size: 15px; }
+.dot { width: 8px; height: 8px; border-radius: 9999px; flex: none; }
+.dot.ok { background: #32D583; } .dot.err { background: #F97066; }
+.toast .act { color: var(--orange-500); font-weight: 500; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.backdrop { background: rgb(10 22 54 / .45); padding: 32px 16px; border-radius: var(--radius); display: grid; place-items: center; }
+.dialog { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-pop); max-width: 400px; width: 100%; padding: 24px; display: grid; gap: 12px; }
+.dialog .row { justify-content: flex-end; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="eyebrow">Design system · preview</p>
+  <h1 class="display">Doers</h1>
+  <p class="muted" style="margin-top:12px;max-width:640px">Visual preview of <code>design-system.md</code>: tokens, components and screen states. Inspired by the visual language of artefact.com (colors and typography only). All data is fictitious.</p>
+
+  <section class="section" aria-labelledby="colors">
+    <p class="eyebrow">01</p>
+    <h2 class="title" id="colors">Colors</h2>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:var(--navy-900)"></div><div class="meta"><strong>navy-900</strong><br><code>#0A1636</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--navy-800)"></div><div class="meta"><strong>navy-800</strong><br><code>#313143</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--orange-500)"></div><div class="meta"><strong>orange-500</strong><br><code>#FF6436</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--slate-600)"></div><div class="meta"><strong>slate-600</strong><br><code>#5B6472</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--slate-500)"></div><div class="meta"><strong>slate-500</strong><br><code>#7D8EA2</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--slate-300)"></div><div class="meta"><strong>slate-300</strong><br><code>#B3BDC7</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--slate-200)"></div><div class="meta"><strong>slate-200</strong><br><code>#D5DCE6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--slate-100)"></div><div class="meta"><strong>slate-100</strong><br><code>#E8EEF3</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--red-700)"></div><div class="meta"><strong>red-700</strong><br><code>#B42318</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--green-700)"></div><div class="meta"><strong>green-700</strong><br><code>#067647</code></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="type">
+    <p class="eyebrow">02</p>
+    <h2 class="title" id="type">Typography</h2>
+    <div class="panel">
+      <div class="type-row"><span class="caption">display · Spectral 34</span><span class="display">Tasks</span></div>
+      <div class="type-row"><span class="caption">title · Spectral 26</span><span class="title">No tasks yet</span></div>
+      <div class="type-row"><span class="caption">eyebrow · Geist 13</span><span class="eyebrow">Your tasks</span></div>
+      <div class="type-row"><span class="caption">task-title · Geist 17</span><span class="task-title">Prepare the quarterly review</span></div>
+      <div class="type-row"><span class="caption">body · Geist 16</span><span>Collect the numbers from the sales dashboard.</span></div>
+      <div class="type-row"><span class="caption">caption · Geist 13</span><span class="caption">Created on 8 Dec 2026, 14:30</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buttons">
+    <p class="eyebrow">03</p>
+    <h2 class="title" id="buttons">Buttons</h2>
+    <div class="panel">
+      <div class="row">
+        <button class="btn btn-primary">Save task</button>
+        <button class="btn btn-outline">Cancel</button>
+        <button class="btn btn-ghost">Edit →</button>
+        <button class="btn btn-destructive">Delete</button>
+        <button class="btn btn-primary" disabled><span class="spinner" aria-hidden="true"></span>Saving…</button>
+      </div>
+      <div class="row on-dark" style="margin-top:16px;background:var(--navy-900);padding:16px;border-radius:var(--radius)">
+        <button class="btn btn-accent">New task</button>
+        <span class="caption" style="color:var(--slate-300)">accent · on the navy header</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fields">
+    <p class="eyebrow">04</p>
+    <h2 class="title" id="fields">Fields</h2>
+    <div class="panel" style="max-width:520px">
+      <div class="field">
+        <label class="label" for="f1">Title <span class="req">(required)</span></label>
+        <input class="input" id="f1" value="Prepare the quarterly review">
+        <div class="field-foot"><span class="caption">A short name for the task.</span><span class="caption">28 / 120</span></div>
+      </div>
+      <div class="field has-error">
+        <label class="label" for="f2">Title <span class="req">(required)</span></label>
+        <input class="input" id="f2" aria-invalid="true" aria-describedby="f2-err" placeholder="For example: Buy coffee">
+        <span class="error-text" id="f2-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Title is required.</span>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label class="label" for="f3">Description</label>
+        <textarea class="textarea" id="f3" placeholder="Add details (optional)"></textarea>
+        <div class="field-foot"><span></span><span class="caption">0 / 1000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feedback">
+    <p class="eyebrow">05</p>
+    <h2 class="title" id="feedback">Feedback</h2>
+    <div class="row" style="align-items:start">
+      <div class="toast" role="status"><span class="dot ok" aria-hidden="true"></span>Task deleted</div>
+      <div class="toast" role="alert"><span class="dot err" aria-hidden="true"></span>Could not delete the task. <button class="act">Try again</button></div>
+    </div>
+    <div class="backdrop" style="margin-top:20px">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+        <h3 class="title" id="dlg-t">Delete this task?</h3>
+        <p class="body-sm muted"><strong style="color:var(--foreground)">Prepare the quarterly review</strong> will be deleted. This cannot be undone.</p>
+        <div class="row"><button class="btn btn-outline">Cancel</button><button class="btn btn-destructive">Delete</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="screens">
+    <p class="eyebrow">06</p>
+    <h2 class="title" id="screens">Screens</h2>
+    <div class="screens">
+
+      <div class="screen">
+        <div class="screen-label caption">TEL-01 · Task list</div>
+        <header class="app-header on-dark"><span class="title">Doers</span><button class="btn btn-accent">New task</button></header>
+        <div class="app-main">
+          <div class="page-head"><div><p class="eyebrow">Your tasks</p><h1 class="display">Tasks</h1></div><div style="display:grid;gap:6px;justify-items:end"><span class="caption">50 tasks</span><button class="btn btn-outline" style="height:32px;padding:0 10px;font-size:13px">Generate 50 sample tasks</button></div></div>
+          <article class="task">
+            <h2 class="task-title">Prepare the quarterly review</h2>
+            <p class="body-sm muted desc">Collect the numbers from the sales dashboard and write three key messages for the team.</p>
+            <p class="caption">Created on 8 Dec 2026, 14:30 · Updated on 8 Dec 2026, 16:05</p>
+            <div class="actions"><button class="btn btn-ghost">Edit →</button><button class="btn btn-icon" aria-label="Delete task Prepare the quarterly review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>
+          </article>
+          <article class="task">
+            <h2 class="task-title">Book a room for the workshop</h2>
+            <p class="caption">Created on 7 Dec 2026, 09:10</p>
+            <div class="actions"><button class="btn btn-ghost">Edit →</button><button class="btn btn-icon" aria-label="Delete task Book a room for the workshop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>
+          </article>
+          <div class="task" aria-hidden="true"><div><div class="skeleton" style="height:18px;width:60%"></div><div class="skeleton" style="height:14px;width:85%;margin-top:10px"></div></div></div>
+          <p class="end eyebrow">No more tasks</p>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-label caption">TEL-02 · New task (with error)</div>
+        <header class="app-header on-dark"><span class="title">Doers</span></header>
+        <div class="app-main">
+          <p class="eyebrow">New task</p>
+          <h1 class="display" style="margin-bottom:16px">Create a task</h1>
+          <div class="panel">
+            <div class="alert-error" role="alert">Could not save the task. Please try again.</div>
+            <div class="field has-error">
+              <label class="label" for="s1">Title <span class="req">(required)</span></label>
+              <input class="input" id="s1" aria-invalid="true" aria-describedby="s1-err">
+              <span class="error-text" id="s1-err">Title is required.</span>
+            </div>
+            <div class="field">
+              <label class="label" for="s2">Description</label>
+              <textarea class="textarea" id="s2" placeholder="Add details (optional)"></textarea>
+            </div>
+            <div class="row"><button class="btn btn-primary">Save task</button><button class="btn btn-outline">Cancel</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-label caption">TEL-01 · Empty · TEL-03 · Not found</div>
+        <header class="app-header on-dark"><span class="title">Doers</span><button class="btn btn-accent">New task</button></header>
+        <div class="app-main" style="display:grid;gap:24px">
+          <div class="empty">
+            <h2 class="title">No tasks yet</h2>
+            <p class="muted">Create your first task, or generate sample tasks to try the app.</p>
+            <div class="row" style="justify-content:center"><button class="btn btn-primary">New task</button><button class="btn btn-outline">Generate 50 sample tasks</button></div>
+          </div>
+          <div class="panel" style="display:grid;gap:8px">
+            <h2 class="title">Task not found</h2>
+            <p class="muted">It may have been deleted.</p>
+            <a class="btn btn-ghost" href="#" style="padding:0;justify-self:start">← Back to tasks</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+</body>
+</html>
