@@ -38,6 +38,8 @@ src/
     logs/page.tsx               TEL-04 API logs
     api/trpc/[trpc]/route.ts    tRPC HTTP endpoint
     error.tsx, not-found.tsx
+    globals.css                 design tokens (Tailwind theme)
+    shadcn-tailwind.css         Tailwind variants and keyframes copied from shadcn (no CLI dependency)
   server/                       code that runs only on the server
     trpc/init.ts                tRPC setup: error formatter, logging middleware, publicProcedure
     trpc/context.ts             context: repository, logger, log buffer, request id, source
