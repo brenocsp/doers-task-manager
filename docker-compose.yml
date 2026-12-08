@@ -1,0 +1,11 @@
+# Run Doers without installing Node.js (RNF-09):  docker compose up
+# Then open http://localhost:3000. Data is kept in memory: it resets when the container stops.
+services:
+  doers:
+    build: .
+    image: doers-task-manager
+    ports:
+      - "3000:3000"
+    environment:
+      - LOG_LEVEL=info
+    restart: unless-stopped
