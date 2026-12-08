@@ -107,7 +107,6 @@ choice is written down.
 | Entities, and server actions that the screens call | A data store in memory, and tRPC procedures (`task.create`, `task.update`, …) |
 | Check the form data on the screen and again on the server | One Zod schema for the form and the API |
 | Read the platform's request logs: each call, how long it took, and its error | A tRPC middleware that logs every call as JSON, and the **API logs** page. It never logs what the user typed |
-| Load the screen data on the server before the screen opens | The server renders the first page of tasks; then the browser loads the rest |
 | A theme and reusable UI blocks | Design tokens and shadcn/ui components with the new style |
 | A pipeline to publish between environments | GitHub Actions (CI) and a Docker image |
 | Acceptance tests with business users | A UAT plan in plain language and a report of the run |
