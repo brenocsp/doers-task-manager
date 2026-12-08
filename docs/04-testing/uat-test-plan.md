@@ -120,7 +120,7 @@ Categories: **[MAIN]** normal use · **[VALIDATION]** wrong input · **[RULE]** 
   RN-04, RN-09).
 - **Preconditions:** the task `Prepare the quarterly review` exists. Note its creation date.
 - **Steps:**
-  1. In its card, click **Edit →**.
+  1. In its card, click the **Edit** button (pencil icon).
   2. Check that the form shows the current title and description.
   3. Change the title to `Prepare the quarterly review (v2)`.
   4. Click **Save task**.
@@ -132,7 +132,7 @@ Categories: **[MAIN]** normal use · **[VALIDATION]** wrong input · **[RULE]** 
 
 - **Goal:** the same rules apply when editing (RN-01, RN-08).
 - **Preconditions:** any task exists.
-- **Steps:** click **Edit →**, clear the title, click **Save task**.
+- **Steps:** click the **Edit** button (pencil icon), clear the title, click **Save task**.
 - **Expected result:** "Title is required." appears and nothing is saved. Click **Cancel**: the
   list shows the task with its old title.
 - **Result:** ☐ Passed ☐ Failed · **Notes:**
@@ -165,7 +165,7 @@ Categories: **[MAIN]** normal use · **[VALIDATION]** wrong input · **[RULE]** 
 
 - **Goal:** the task leaves the list after confirmation (RF-TSK-04, RN-10).
 - **Preconditions:** the task `Book a room for the workshop` exists. Before deleting, click
-  **Edit →** and **copy the address** of the edit page; then go back.
+  the **Edit** button (pencil icon) and **copy the address** of the edit page; then go back.
 - **Steps:** click **Delete** on its card and confirm with **Delete**.
 - **Expected result:** the task disappears from the list and "Task deleted" appears. The task
   counter goes down by one.

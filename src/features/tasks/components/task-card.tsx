@@ -1,7 +1,9 @@
 "use client";
 
+import { Pencil } from "lucide-react";
 import Link from "next/link";
 import { LocalDateTime } from "@/components/local-date-time";
+import { Button } from "@/components/ui/button";
 import type { Task } from "@/shared/task-types";
 
 /** One task in the list (design system §5, "Task item"). */
@@ -28,14 +30,18 @@ export function TaskCard({ task, actions }: { task: Task; actions?: React.ReactN
           </>
         ) : null}
       </p>
-      <div className="-ml-2 flex items-center gap-1 sm:col-start-2 sm:row-span-3 sm:row-start-1 sm:ml-0 sm:items-start">
-        <Link
-          href={`/tasks/${task.id}/edit`}
-          className="inline-flex h-10 items-center px-2 text-sm font-medium decoration-accent decoration-2 underline-offset-4 hover:underline"
-          aria-label={`Edit task ${task.title}`}
+      <div className="-ml-2.5 flex items-center gap-1 sm:col-start-2 sm:row-span-3 sm:row-start-1 sm:ml-0 sm:items-start">
+        {/* Icon button, same look as the delete button; the name comes from aria-label. */}
+        <Button
+          asChild
+          variant="outline"
+          size="icon"
+          className="border-transparent text-muted-foreground hover:text-foreground"
         >
-          Edit →
-        </Link>
+          <Link href={`/tasks/${task.id}/edit`} aria-label={`Edit task ${task.title}`}>
+            <Pencil aria-hidden="true" />
+          </Link>
+        </Button>
         {actions}
       </div>
     </article>

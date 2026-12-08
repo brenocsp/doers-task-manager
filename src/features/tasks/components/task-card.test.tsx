@@ -72,7 +72,7 @@ describe("TaskCard", () => {
     expect(container.querySelector("[data-slot='task-description']")).toBeNull();
   });
 
-  it("has an Edit link to the edit page of the task", () => {
+  it("has a pencil icon link, named 'Edit task <title>', to the edit page of the task", () => {
     renderWithTrpc(
       <TaskCard
         task={{
@@ -84,7 +84,7 @@ describe("TaskCard", () => {
         }}
       />,
     );
-    expect(screen.getByRole("link", { name: /Edit/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Edit task Linked" })).toHaveAttribute(
       "href",
       "/tasks/00000000-0000-4000-8000-000000000001/edit",
     );

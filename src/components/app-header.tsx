@@ -28,16 +28,16 @@ export function AppHeader() {
   );
 }
 
+/** Footer only on phones, where the "API logs" link does not fit in the header. */
 export function AppFooter() {
   return (
-    <footer className="text-caption mx-auto max-w-[720px] px-4 pb-10 text-muted-foreground md:max-w-[784px] md:px-8">
+    <footer className="text-caption mx-auto max-w-[720px] px-4 pb-10 text-muted-foreground sm:hidden">
       <Link
         href="/logs"
-        className="font-medium text-foreground decoration-orange-500 decoration-2 underline-offset-4 hover:underline sm:hidden"
+        className="font-medium text-foreground decoration-orange-500 decoration-2 underline-offset-4 hover:underline"
       >
         API logs
       </Link>
-      <p className="mt-2">All data in this app is fictitious and kept in memory.</p>
     </footer>
   );
 }

@@ -110,7 +110,7 @@ Two fonts, both available through `next/font/google` (no external request at run
 |---|---|---|---|---|---|
 | `display` | Spectral | 34 / 37 px (40 / 44 px on desktop) | 400 | -0.025em | Page title ("Tasks") |
 | `title` | Spectral | 26 / 32 px | 400 | -0.015em | Empty state title, dialog title, header app name |
-| `eyebrow` | Geist | 13 / 20 px | 500 | +0.06em, UPPERCASE | Small label above a title ("YOUR TASKS") |
+| `eyebrow` | Geist | 13 / 20 px | 500 | +0.06em, UPPERCASE | Small label above a title ("NEW TASK") |
 | `task-title` | Geist | 17 / 24 px | 500 | normal | Title of a task in the list |
 | `body` | Geist | 16 / 24 px | 400 | normal | Normal text, field values |
 | `body-sm` | Geist | 15 / 24 px | 400 | normal | Task description, dialog text |
@@ -149,7 +149,7 @@ color with a 2 px gap, visible only when the user navigates with the keyboard.
 | `primary` | Navy background, white text. Hover: `navy-800`. | Main action on a light area: "Save task" |
 | `accent` | White background, navy text, **orange dot** before the label. On the navy header. | "New task" in the header (like the site's main call to action) |
 | `outline` | Transparent, 1 px `slate-200` border, navy text. Hover: `slate-100` background. | Secondary action: "Cancel" |
-| `ghost` | No border, navy text, arrow "→" after the label. Hover: orange underline (the text stays navy, because orange text on white is not readable enough). | Small actions in a task: "Edit →" |
+| `ghost` | No border, navy text, arrow "→" after the label. Hover: orange underline (the text stays navy, because orange text on white is not readable enough). | Text links such as "← Back to tasks" |
 | `destructive` | `red-700` background, white text. | Only inside the delete confirmation |
 
 Size: 40 px high, 16 px side padding, `label` text. States: hover, focus, **loading** (label
@@ -175,8 +175,9 @@ White card with a 1 px `border`, 16 px padding (24 px on desktop), 12 px gap bet
 - Description in `body-sm` `muted-foreground`, at most 3 lines. If empty, nothing is shown.
 - Dates in `caption` `muted-foreground`, for example "Created on 8 Dec 2026, 14:30". When the
   task was edited, add " · Updated on 8 Dec 2026, 16:05" (RN-09).
-- Actions on the right (below on phone): "Edit →" (ghost) and a "Delete" icon button with
-  `aria-label="Delete task <title>"`.
+- Actions on the right (below on phone): two icon buttons with the same look — a **pencil**
+  ("Edit", a link to the edit page, `aria-label="Edit task <title>"`) and a **trash can**
+  ("Delete", `aria-label="Delete task <title>"`). 40 × 40 px, muted color, navy on hover.
 
 ### Confirmation dialog
 
@@ -206,7 +207,7 @@ How each state of each screen looks (screens and states come from the requiremen
 
 | Screen | State | Look |
 |---|---|---|
-| TEL-01 List | list | Eyebrow "YOUR TASKS", `display` title "Tasks", a counter ("25 tasks"), the task cards |
+| TEL-01 List | list | `display` title "Tasks" (no eyebrow), a counter ("25 tasks"), the task cards |
 | TEL-01 List | empty | `slate-100` panel with dot pattern, `title` "No tasks yet", text "Create your first task, or generate sample tasks to try the app.", `primary` button "New task" and `outline` button "Generate 50 sample tasks" |
 | TEL-01 List | with tasks | Next to the counter, a small `outline` button "Generate 50 sample tasks" (RF-TSK-08) |
 | TEL-01 List | generating samples | The generate button in loading state ("Generating…"), then toast "50 sample tasks added" |

@@ -29,7 +29,6 @@ export function TaskList() {
   return (
     <>
       <PageHeader
-        eyebrow="Your tasks"
         title="Tasks"
         aside={
           query.isSuccess && totalActive > 0 ? (
