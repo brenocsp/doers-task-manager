@@ -165,25 +165,25 @@ function EntriesList({ entries }: { entries: LogEntry[] }) {
           <caption className="sr-only">Recent API calls, newest first</caption>
           <thead className="text-left text-muted-foreground">
             <tr>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Time
               </th>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Procedure
               </th>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Type
               </th>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Source
               </th>
-              <th scope="col" className="px-4 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-medium">
                 Duration
               </th>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Result
               </th>
-              <th scope="col" className="px-4 py-2 font-medium">
+              <th scope="col" className="px-3 py-2 font-medium">
                 Task
               </th>
             </tr>
@@ -191,20 +191,20 @@ function EntriesList({ entries }: { entries: LogEntry[] }) {
           <tbody>
             {entries.map((entry) => (
               <tr key={entry.id} className="border-t" data-testid="log-row">
-                <td className="px-4 py-2 whitespace-nowrap text-muted-foreground">
+                <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">
                   <LocalDateTime date={entry.timestamp} timeOnly />
                 </td>
-                <td className="px-4 py-2 font-mono text-[13px]">{entry.procedure}</td>
-                <td className="px-4 py-2">{entry.type}</td>
-                <td className="px-4 py-2">{entry.source}</td>
-                <td className="px-4 py-2 text-right whitespace-nowrap">
+                <td className="px-3 py-2 font-mono text-[13px]">{entry.procedure}</td>
+                <td className="px-3 py-2">{entry.type}</td>
+                <td className="px-3 py-2">{entry.source}</td>
+                <td className="px-3 py-2 text-right whitespace-nowrap">
                   {formatMs(entry.durationMs)}
                 </td>
-                <td className="px-4 py-2">
+                <td className="px-3 py-2">
                   <StatusBadge status={entry.status} />
                 </td>
                 <td
-                  className="px-4 py-2 font-mono text-[13px] text-muted-foreground"
+                  className="px-3 py-2 font-mono text-[13px] text-muted-foreground"
                   title={entry.taskId ?? undefined}
                 >
                   {shortId(entry.taskId)}
