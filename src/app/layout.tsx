@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Spectral } from "next/font/google";
 import { AppFooter, AppHeader } from "@/components/app-header";
 import { Toaster } from "@/components/ui/sonner";
+import { TRPCReactProvider } from "@/trpc/react";
 import "./globals.css";
 
 // Fonts from the design system (§3). next/font serves them from our own domain at run time.
@@ -29,12 +30,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${spectral.variable}`}>
       <body className="min-h-dvh">
-        <AppHeader />
-        <main className="mx-auto max-w-[720px] px-4 pt-6 pb-10 md:max-w-[784px] md:px-8 md:pt-10">
-          {children}
-        </main>
-        <AppFooter />
-        <Toaster />
+        <TRPCReactProvider>
+          <AppHeader />
+          <main className="mx-auto max-w-[720px] px-4 pt-6 pb-10 md:max-w-[784px] md:px-8 md:pt-10">
+            {children}
+          </main>
+          <AppFooter />
+          <Toaster />
+        </TRPCReactProvider>
       </body>
     </html>
   );
