@@ -143,5 +143,5 @@ Rules:
 |---|---|
 | Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `format`. | RNF-01 |
 | CI on every push and pull request: install → lint → typecheck → test with coverage → build → end-to-end tests → `npm audit`. | RNF-08 |
-| Docker: multi-stage build, `output: 'standalone'`, runs as a non-root user, exposes port 3000. `docker compose up` starts the app. | RNF-09 |
+| Docker: multi-stage build with `NEXT_OUTPUT=standalone` (turns on Next.js `output: 'standalone'` only for the image; `next start` and the E2E tests use the normal output), runs as a non-root user, exposes port 3000. `docker compose up` starts the app. | RNF-09 |
 | Vercel: default Next.js settings; the app shows the "demo" banner when `VERCEL` is set. | ADR-006 |
