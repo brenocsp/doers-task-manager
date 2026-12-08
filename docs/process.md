@@ -10,14 +10,14 @@ of code can be traced to a requirement, and every requirement to the case.
 | # | Step | Output | Status |
 |---|---|---|---|
 | 1 | **Discovery** — list the facts of the case, the inferences and the contradictions | [case-brief.md](01-discovery/case-brief.md) | done |
-| 2 | **Requirements** — functional requirements, business rules, non-functional requirements, screens | [requirements.md](02-requirements/requirements.md) | approved |
-| 3 | **Open questions** — decisions the case does not answer | [open-questions.md](02-requirements/open-questions.md) | done (QA-14 moved to architecture) |
-| 3b | **Design system** — colors, fonts, spacing, components and the look of each screen state | [design/design-system.md](design/design-system.md), [design/preview.html](design/preview.html) | draft |
-| 4 | **Architecture** — technical rules, high-level design, data model, API contract, decision records | [03-architecture/](03-architecture/README.md) | approved |
-| 5 | **Test plans** — automated test strategy and user acceptance test plan | [04-testing/](04-testing/README.md) | draft |
-| 6 | **Backlog** — small tasks, in order, each with its acceptance scenarios | [05-backlog.md](05-backlog.md) | ready |
-| 7 | **Implementation** — test first, then code, one task at a time | `src/`, tests | not started |
-| 8 | **Review** — security and code review, run the UAT, final README | review notes | not started |
+| 2 | **Requirements** — functional requirements, business rules, non-functional requirements, screens | [requirements.md](02-requirements/requirements.md) | done |
+| 3 | **Open questions** — decisions the case does not answer | [open-questions.md](02-requirements/open-questions.md) | done |
+| 3b | **Design system** — colors, fonts, spacing, components and the look of each screen state | [design/design-system.md](design/design-system.md), [design/preview.html](design/preview.html) | done |
+| 4 | **Architecture** — technical rules, high-level design, data model, API contract, decision records | [03-architecture/](03-architecture/README.md) | done |
+| 5 | **Test plans** — automated test strategy and user acceptance test plan | [04-testing/](04-testing/README.md) | done |
+| 6 | **Backlog** — small tasks, in order, each with its acceptance scenarios | [05-backlog.md](05-backlog.md) | done |
+| 7 | **Implementation** — test first, then code, one task at a time | `src/`, `tests/` | done: 123 unit/integration/component tests, 21 E2E tests |
+| 8 | **Review** — security and code review, run the UAT, final README | [decision-log.md](decision-log.md) (BL-18) | automated checks done; the UAT plan is run by the candidate |
 
 ## Rules for every step
 

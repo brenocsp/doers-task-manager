@@ -32,37 +32,36 @@ each major version at that moment).
 ```
 src/
   app/                          Next.js routes (pages and the tRPC route handler)
-    layout.tsx                  fonts, providers, header, toaster
-    page.tsx                    TEL-01 task list (server component, force-dynamic)
+    layout.tsx                  fonts, providers, header, demo banner, toaster
+    page.tsx                    TEL-01 task list (force-dynamic, prefetch + hydration)
     tasks/new/page.tsx          TEL-02 new task
-    tasks/[id]/edit/page.tsx    TEL-03 edit task
+    tasks/[id]/edit/page.tsx    TEL-03 edit task (+ not-found.tsx)
     logs/page.tsx               TEL-04 API logs
     api/trpc/[trpc]/route.ts    tRPC HTTP endpoint
     error.tsx, not-found.tsx
   server/                       code that runs only on the server
-    trpc/init.ts                tRPC setup: context, middlewares, error formatter
-    trpc/routers/app-router.ts  root router (task, logs)
-    trpc/routers/task-router.ts
-    trpc/routers/logs-router.ts
-    tasks/task-repository.ts            interface
-    tasks/in-memory-task-repository.ts  implementation (ADR-003)
-    tasks/sample-tasks.ts               fictitious sample content (RN-11)
-    logging/logger.ts                   pino instance
-    logging/log-buffer.ts               last 500 entries (RN-13)
-    logging/logging-middleware.ts       tRPC middleware (RN-12)
+    trpc/init.ts                tRPC setup: error formatter, logging middleware, publicProcedure
+    trpc/context.ts             context: repository, logger, log buffer, request id, source
+    trpc/http-handler.ts        fetch adapter + x-request-id header
+    trpc/domain-errors.ts       domain error → tRPC error code
+    trpc/routers/               app-router, task-router, logs-router
+    tasks/                      repository interface + in-memory implementation, cursor,
+                                domain errors, sample content, per-process store
+    logging/                    pino logger, LogBuffer (last 500), log entry + summary helpers
   trpc/                         tRPC client setup
-    query-client.ts             TanStack Query client factory
-    react.tsx                   provider for Client Components
-    server.ts                   server helpers: prefetch + hydrate, server caller
+    query-client.ts             TanStack Query client factory (superjson hydration)
+    react.tsx                   provider and useTRPC for Client Components
+    server.tsx                  server helpers: prefetch, HydrateClient, server caller
   features/
-    tasks/components/           TaskList, TaskCard, TaskForm, DeleteTaskDialog, EmptyState, GenerateSamplesButton
-    tasks/hooks/                useTaskFormSubmit, useDeleteTask, useGenerateSamples
-    logs/components/            LogsSummary, LogsTable
-  components/ui/                shadcn/ui components (generated, then styled with tokens)
-  shared/                       code used by server and client
-    task-schema.ts              Zod schemas and limits (RN-01, RN-02)
-    task-types.ts               Task output type
-  lib/                          small helpers (cn, format-date)
+    tasks/components/           TaskList, TaskCard, TaskForm, DeleteTaskDialog, EmptyState,
+                                GenerateSamplesButton
+    tasks/hooks/                useTaskFormSubmit, useDeleteTask, useOnVisible
+    logs/components/            LogsView (summary, per-procedure table, recent calls)
+  components/                   AppHeader, PageHeader, MessagePanel, LocalDateTime, DemoBanner
+  components/ui/                shadcn/ui components, restyled with the design tokens
+  shared/                       code used by server and client: Zod schemas and limits, types
+  lib/                          small helpers (date formatting)
+  test/                         test helpers: fakes, renderWithTrpc, IntersectionObserver fake
 tests/e2e/                      Playwright tests
 ```
 

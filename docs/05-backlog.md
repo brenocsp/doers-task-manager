@@ -8,6 +8,7 @@ clean, and one line is added to the [decision log](decision-log.md).
 - **Order:** first everything the case requires (Must), then the bonus and the candidate's
   requests (Should), then quality and delivery extras.
 - **Estimate:** hours of focused work with AI assistance. They are a guide, not a promise.
+- **Status (2026-12-08):** BL-01 to BL-16 and BL-18 are done; BL-17 is prepared (the deploy needs the candidate's Vercel account); BL-19 and BL-20 are the candidate's. Nothing was cut.
 - **Cut line:** the deadline is 2026-12-08, 23:59. If time runs out, items are cut from the
   **bottom** of the list. Phase A alone already answers the whole case.
 
