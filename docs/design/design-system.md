@@ -217,7 +217,7 @@ How each state of each screen looks (screens and states come from the requiremen
 | TEL-02 / TEL-03 Form | field error | Field error state (see Text field) and focus moves to the first field with an error |
 | TEL-02 / TEL-03 Form | saving | "Save task" button in loading state; fields read-only |
 | TEL-02 / TEL-03 Form | save error | `red-50` box at the top of the form with the message from the server in simple words |
-| TEL-03 Edit | loading | Skeleton of the form (two blocks) |
+| TEL-03 Edit | loading | No skeleton: the task is read from memory while the page renders on the server, so the page arrives complete. (A `loading.tsx` would start streaming before "not found" is known and turn the 404 status into 200.) |
 | TEL-04 API logs | summary + table | Eyebrow "API USAGE", `display` title "API logs". Three numbers on top (total calls, error rate, average duration) as small white cards. Below, a table: time, procedure, type, source, duration, result. Result `ok` uses a green dot; error codes use a red dot and the code in `red-700`. On a phone, each row becomes a small card |
 | TEL-04 API logs | empty | `title` "No API calls yet", text "Use the app and come back here." |
 | TEL-03 Edit | not found | `title` "Task not found", text "It may have been deleted.", ghost link "← Back to tasks" |
