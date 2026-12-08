@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { triggerIntersection } from "@/test/intersection-observer";
 import { createTestRepository, renderWithTrpc } from "@/test/render-with-trpc";
 import { TaskList } from "./task-list";
 
@@ -78,6 +79,41 @@ describe("TaskList", () => {
     await waitFor(() =>
       expect(screen.queryByRole("heading", { name: "Two tabs test" })).not.toBeInTheDocument(),
     );
+  });
+
+  // RF-TSK-07 (component level; AT-41 runs the same flow in a real browser)
+  it("when the end of the list becomes visible, it loads the next 10 tasks, then shows 'No more tasks'", async () => {
+    const { repository, clock } = createTestRepository();
+    for (let index = 1; index <= 25; index += 1) {
+      repository.create({ title: `Task ${index}`, description: null });
+      clock.advance(60_000);
+    }
+    renderWithTrpc(<TaskList />, { repository });
+
+    const list = await screen.findByRole("list", { name: "Tasks" });
+    expect(within(list).getAllByRole("article")).toHaveLength(10);
+    expect(screen.queryByText("No more tasks")).not.toBeInTheDocument();
+
+    triggerIntersection();
+    await waitFor(() => expect(within(list).getAllByRole("article")).toHaveLength(20));
+
+    triggerIntersection();
+    await waitFor(() => expect(within(list).getAllByRole("article")).toHaveLength(25));
+    expect(await screen.findByText("No more tasks")).toBeInTheDocument();
+
+    const titles = within(list)
+      .getAllByRole("heading")
+      .map((heading) => heading.textContent);
+    expect(new Set(titles).size).toBe(25);
+  });
+
+  it("when all tasks fit in one page, it does not show 'No more tasks'", async () => {
+    const { repository } = createTestRepository();
+    repository.create({ title: "Alone", description: null });
+    renderWithTrpc(<TaskList />, { repository });
+    await screen.findByRole("heading", { name: "Alone" });
+    triggerIntersection();
+    expect(screen.queryByText("No more tasks")).not.toBeInTheDocument();
   });
 
   it("uses the singular for one task", async () => {

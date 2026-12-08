@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTRPC } from "@/trpc/react";
 import { useDeleteTask } from "../hooks/use-delete-task";
+import { useOnVisible } from "../hooks/use-on-visible";
 import { getNextTaskPageCursor, TASK_LIST_INPUT } from "../task-list-query";
 import { DeleteTaskDialog } from "./delete-task-dialog";
 import { EmptyState } from "./empty-state";
@@ -12,7 +13,8 @@ import { TaskCard } from "./task-card";
 
 /**
  * TEL-01 task list. On the first load the data is already in the cache, because the page
- * prefetched it on the server (ADR-002); later pages are loaded by the infinite scroll (BL-10).
+ * prefetched it on the server (ADR-002). Later pages load when a sentinel at the end of the list
+ * becomes visible (infinite scroll, RF-TSK-07); the cursor keeps pages free of repeats (ADR-005).
  */
 export function TaskList() {
   const trpc = useTRPC();
@@ -25,6 +27,11 @@ export function TaskList() {
 
   const tasks = query.data?.pages.flatMap((page) => page.items) ?? [];
   const totalActive = query.data?.pages[0]?.totalActive ?? 0;
+
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = query;
+  const sentinelRef = useOnVisible<HTMLDivElement>(() => {
+    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
+  });
 
   return (
     <>
@@ -48,25 +55,50 @@ export function TaskList() {
       ) : tasks.length === 0 ? (
         <EmptyState />
       ) : (
-        <ul aria-label="Tasks" className="grid gap-3">
-          {tasks.map((task) => (
-            <li key={task.id}>
-              <TaskCard
-                task={task}
-                actions={<DeleteTaskDialog task={task} onConfirm={() => deleteTask(task)} />}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul aria-label="Tasks" className="grid gap-3">
+            {tasks.map((task) => (
+              <li key={task.id}>
+                <TaskCard
+                  task={task}
+                  actions={<DeleteTaskDialog task={task} onConfirm={() => deleteTask(task)} />}
+                />
+              </li>
+            ))}
+          </ul>
+          {isFetchingNextPage ? <TaskListSkeleton label="Loading more tasks…" /> : null}
+          {query.isFetchNextPageError ? (
+            <p
+              role="alert"
+              className="mt-3 rounded-md bg-destructive-soft px-4 py-3 text-destructive"
+            >
+              Could not load more tasks.{" "}
+              <button
+                type="button"
+                className="font-medium underline"
+                onClick={() => void fetchNextPage()}
+              >
+                Try again
+              </button>
+            </p>
+          ) : null}
+          {!hasNextPage && query.data.pages.length > 1 ? (
+            <p className="text-eyebrow py-4 text-center">No more tasks</p>
+          ) : null}
+        </>
       )}
+      {/* Sentinel for the infinite scroll: always rendered, so the observer is set up once. */}
+      <div ref={sentinelRef} aria-hidden="true" className="h-px" />
     </>
   );
 }
 
-function TaskListSkeleton() {
+function TaskListSkeleton({ label = "Loading tasks…" }: { label?: string }) {
   return (
-    <div className="grid gap-3" aria-busy="true">
-      <span className="sr-only">Loading tasks…</span>
+    <div className="mt-3 grid gap-3" aria-busy="true">
+      <span className="sr-only" role="status">
+        {label}
+      </span>
       {[0, 1].map((index) => (
         <div key={index} className="rounded-md border bg-surface p-4">
           <Skeleton className="h-5 w-3/5" />
