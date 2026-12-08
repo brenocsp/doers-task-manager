@@ -1,19 +1,6 @@
-<div align="center">
-
 # Doers
 
-**A small task manager made with Next.js 15 and tRPC — planned like a real project.**
-
-[![CI](https://github.com/brenocsp/doers-task-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/brenocsp/doers-task-manager/actions/workflows/ci.yml)
-![Next.js 15](https://img.shields.io/badge/Next.js-15-0A1636)
-![tRPC 11](https://img.shields.io/badge/tRPC-11-0A1636)
-![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-0A1636)
-![Tests](https://img.shields.io/badge/tests-123%20%2B%2022%20E2E-067647)
-![UAT](https://img.shields.io/badge/UAT-26%2F26%20passed-067647)
-
 <a href="#doers"><img src="docs/screenshots/task-list.png" alt="Task list with sample tasks" width="720"></a>
-
-</div>
 
 With Doers you can **create, see, edit and delete tasks**. The tasks stay in the server memory.
 To try the app, click one button and get **50 sample tasks** (all made up). The app also
@@ -68,28 +55,21 @@ To see the logs: `docker compose logs -f`.
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="#screenshots"><img src="docs/screenshots/task-form-validation.png" alt="Create form showing 'Title is required.'"></a>
-      <br><sub><b>Form validation</b> — the browser and the server use the same rules</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="#screenshots"><img src="docs/screenshots/delete-dialog.png" alt="Dialog asking 'Delete this task?'"></a>
-      <br><sub><b>Delete confirmation</b> — nothing is deleted without it</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="#screenshots"><img src="docs/screenshots/api-logs.png" alt="API logs page with a summary and the recent calls"></a>
-      <br><sub><b>API logs</b> — every call, how long it took and its result</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="#screenshots"><img src="docs/screenshots/task-list-mobile.png" alt="Task list on a phone screen" width="62%"></a>
-      <br><sub><b>Phone</b> — the same app on a small screen</sub>
-    </td>
-  </tr>
-</table>
+**Form validation** — the browser and the server use the same rules.
+
+<a href="#screenshots"><img src="docs/screenshots/task-form-validation.png" alt="Create form showing 'Title is required.'" width="720"></a>
+
+**Delete confirmation** — nothing is deleted without it.
+
+<a href="#screenshots"><img src="docs/screenshots/delete-dialog.png" alt="Dialog asking 'Delete this task?'" width="720"></a>
+
+**API logs** — every call, how long it took and its result.
+
+<a href="#screenshots"><img src="docs/screenshots/api-logs.png" alt="API logs page with a summary and the recent calls" width="720"></a>
+
+**Phone** — the same app on a small screen.
+
+<a href="#screenshots"><img src="docs/screenshots/task-list-mobile.png" alt="Task list on a phone screen" width="320"></a>
 
 ## How I built it
 
