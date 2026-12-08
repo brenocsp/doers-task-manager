@@ -10,7 +10,13 @@ const subscribe = () => () => undefined;
  * render and the first client render both use UTC (same HTML, no hydration mismatch); right
  * after hydration, React renders again with the browser's time zone.
  */
-export function LocalDateTime({ date }: { date: Date }) {
+export function LocalDateTime({
+  date,
+  withSeconds = false,
+}: {
+  date: Date;
+  withSeconds?: boolean;
+}) {
   const hydrated = useSyncExternalStore(
     subscribe,
     () => true,
@@ -18,7 +24,7 @@ export function LocalDateTime({ date }: { date: Date }) {
   );
   return (
     <time dateTime={date.toISOString()}>
-      {formatDateTime(date, hydrated ? undefined : "UTC")}
+      {formatDateTime(date, hydrated ? undefined : "UTC", withSeconds)}
       {hydrated ? null : " UTC"}
     </time>
   );

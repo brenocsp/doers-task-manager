@@ -2,6 +2,7 @@ import "server-only";
 import { initTRPC, type TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { z, ZodError } from "zod";
+import { buildLogEntry, writeLogLine } from "@/server/logging/log-entry";
 import type { TrpcContext } from "./context";
 
 /** Plain-English message for the user, by error code (api-contract "Error shape"). */
@@ -37,5 +38,36 @@ const t = initTRPC.context<TrpcContext>().create({
 export const router = t.router;
 export const createCallerFactory = t.createCallerFactory;
 export const middleware = t.middleware;
-/** Base for every procedure. The logging middleware is added here in BL-12. */
-export const publicProcedure = t.procedure;
+
+/**
+ * Logging middleware (QA-15, observability §2): every call, from the browser or from a Server
+ * Component, writes one JSON line to stdout and one entry to the in-memory buffer. It only
+ * observes: the result goes back unchanged, and a failure while logging never breaks the call.
+ */
+const logging = t.middleware(async ({ ctx, path, type, next, getRawInput }) => {
+  const startedAt = new Date();
+  const start = performance.now();
+  const result = await next();
+  try {
+    const rawInput = await getRawInput().catch(() => undefined);
+    const entry = buildLogEntry({
+      id: crypto.randomUUID(),
+      startedAt,
+      durationMs: performance.now() - start,
+      requestId: ctx.requestId,
+      source: ctx.source,
+      procedure: path,
+      type,
+      rawInput,
+      result: result.ok ? { ok: true, data: result.data } : { ok: false, error: result.error },
+    });
+    ctx.logBuffer.add(entry);
+    writeLogLine(ctx.logger, entry, result.ok ? undefined : result.error);
+  } catch {
+    // Logging must never break an API call.
+  }
+  return result;
+});
+
+/** Base for every procedure: all calls are logged. */
+export const publicProcedure = t.procedure.use(logging);

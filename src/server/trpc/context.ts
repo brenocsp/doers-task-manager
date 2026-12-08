@@ -1,4 +1,7 @@
 import "server-only";
+import type { Logger } from "pino";
+import { getLogBuffer, type LogBuffer } from "@/server/logging/log-buffer";
+import { getLogger } from "@/server/logging/logger";
 import { getTaskRepository } from "@/server/tasks/task-store";
 import type { TaskRepository } from "@/server/tasks/task-repository";
 
@@ -7,6 +10,8 @@ export type CallSource = "http" | "ssr";
 
 export type TrpcContext = {
   repository: TaskRepository;
+  logger: Logger;
+  logBuffer: LogBuffer;
   /** Shared by every call in one HTTP batch; shown to the user in error messages (RNF-11). */
   requestId: string;
   source: CallSource;
@@ -20,13 +25,18 @@ export function resolveRequestId(fromHeader?: string | null): string {
   return crypto.randomUUID().slice(0, 8);
 }
 
+/** Tests pass their own repository, logger and buffer; the app uses the per-process ones. */
 export function createContext(options: {
   source: CallSource;
   requestId?: string | null;
   repository?: TaskRepository;
+  logger?: Logger;
+  logBuffer?: LogBuffer;
 }): TrpcContext {
   return {
     repository: options.repository ?? getTaskRepository(),
+    logger: options.logger ?? getLogger(),
+    logBuffer: options.logBuffer ?? getLogBuffer(),
     requestId: resolveRequestId(options.requestId),
     source: options.source,
   };

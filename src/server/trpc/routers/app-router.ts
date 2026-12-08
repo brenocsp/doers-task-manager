@@ -1,10 +1,12 @@
 import "server-only";
 import { createCallerFactory, router } from "../init";
+import { logsRouter } from "./logs-router";
 import { taskRouter } from "./task-router";
 
-/** Root router. `logs` is added in BL-12. */
+/** Root router (api-contract.md). */
 export const appRouter = router({
   task: taskRouter,
+  logs: logsRouter,
 });
 
 export type AppRouter = typeof appRouter;
